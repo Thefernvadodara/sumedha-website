@@ -233,52 +233,56 @@
     <header class="sticky top-2 sm:top-3.5 z-50 px-2.5 sm:px-6">
         <nav class="max-w-[1440px] mx-auto ios-glass-strong rounded-full px-2.5 sm:px-4 xl:px-5 py-1.5 sm:py-2 flex items-center justify-between gap-2 min-w-0">
             <!-- Left: Uncropped SUMEDHA TECH INFRA Logo & Brand Title -->
-            <button type="button" data-route="home" class="route-link flex items-center gap-2 sm:gap-3 pl-0.5 text-left shrink-0 group min-w-0">
-                <div class="logo-badge h-9 sm:h-11 px-2 sm:px-2.5 py-1 rounded-2xl flex items-center justify-center overflow-hidden transition-transform duration-300 group-hover:scale-105 shrink-0">
+            <button type="button" data-route="dashboard" class="route-link flex items-center gap-1.5 sm:gap-2.5 pl-0.5 text-left shrink-0 group min-w-0">
+                <div class="logo-badge h-9 sm:h-11 px-1.5 sm:px-2.5 py-1 rounded-xl sm:rounded-2xl flex items-center justify-center overflow-hidden transition-transform duration-300 group-hover:scale-105 shrink-0">
                     <img
                         data-img-key="brandLogo"
                         src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 72'%3E%3Crect width='220' height='72' rx='14' fill='%23ffffff'/%3E%3Crect x='8' y='12' width='48' height='48' rx='12' fill='%230A2463'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-size='28' fill='%23FBBF24'%3ES%3C/text%3E%3Ctext x='66' y='35' font-family='Arial,sans-serif' font-weight='900' font-size='21' fill='%230A2463' letter-spacing='0.6'%3ESUMEDHA%3C/text%3E%3Ctext x='66' y='52' font-family='Arial,sans-serif' font-weight='800' font-size='10.5' fill='%23C81D25' letter-spacing='1.2'%3ETECH INFRA%3C/text%3E%3C/svg%3E"
                         alt="Sumedha Tech Infra Official Logo"
-                        class="h-7 sm:h-9 w-auto max-w-[110px] sm:max-w-[135px] object-contain"
+                        class="h-6 sm:h-9 w-auto max-w-[68px] sm:max-w-[125px] object-contain"
                     >
                 </div>
-                <div class="hidden sm:block lg:hidden 2xl:block leading-tight whitespace-nowrap">
-                    <div id="nav-brand-name" class="font-display font-extrabold text-sm 2xl:text-base tracking-tight text-sumedha-navy">SUMEDHA TECH INFRA</div>
-                    <div class="text-[11px] font-semibold text-amber-700 flex items-center gap-1">
-                        <i class="fa-solid fa-location-dot text-[10px] text-sumedha-crimson"></i>
-                        <span>Vadodara On-Site IT Solutions</span>
+                <div class="block lg:hidden xl:block leading-tight min-w-0">
+                    <div id="nav-brand-name" class="font-display font-extrabold text-[11px] sm:text-xs xl:text-sm 2xl:text-base tracking-tight text-sumedha-navy truncate max-w-[74px] sm:max-w-[145px] xl:max-w-[175px] 2xl:max-w-none">SUMEDHA TECH INFRA</div>
+                    <div class="text-[9px] sm:text-[10px] xl:text-[11px] font-semibold text-amber-700 flex items-center gap-1 truncate">
+                        <i class="fa-solid fa-shield-halved text-[9px] text-sumedha-crimson shrink-0"></i>
+                        <span class="hidden sm:inline">Admin Console</span>
+                        <span class="sm:hidden">Admin</span>
                     </div>
                 </div>
             </button>
 
             <!-- Center: Single-Row Desktop Route Navigation (>= 1024px) -->
-            <div class="hidden lg:flex items-center gap-0.5 2xl:gap-1.5 bg-white/45 p-1 rounded-full border border-white/80 whitespace-nowrap">
-                <button type="button" data-route="home" class="nav-pill route-link px-3 2xl:px-4 py-1.5 2xl:py-2 rounded-full text-xs 2xl:text-sm font-bold bg-apple-blue text-white shadow-sm transition-all">
+            <div class="hidden lg:flex items-center gap-0.5 xl:gap-1 bg-white/45 p-1 rounded-full border border-white/80 whitespace-nowrap">
+                <button type="button" data-route="dashboard" class="admin-only nav-pill route-link px-2.5 xl:px-3 2xl:px-4 py-1.5 2xl:py-2 rounded-full text-[11px] xl:text-xs 2xl:text-sm font-bold bg-apple-blue text-white shadow-sm transition-all">
+                    <i class="fa-solid fa-gauge-high mr-1"></i>Dashboard
+                </button>
+                <button type="button" data-route="home" class="nav-pill route-link px-2.5 xl:px-3 2xl:px-4 py-1.5 2xl:py-2 rounded-full text-[11px] xl:text-xs 2xl:text-sm font-semibold text-slate-800 hover:bg-white/80 transition-all">
                     Home
                 </button>
-                <button type="button" data-route="services" class="nav-pill route-link px-3 2xl:px-4 py-1.5 2xl:py-2 rounded-full text-xs 2xl:text-sm font-semibold text-slate-800 hover:bg-white/80 transition-all">
+                <button type="button" data-route="services" class="nav-pill route-link px-2.5 xl:px-3 2xl:px-4 py-1.5 2xl:py-2 rounded-full text-[11px] xl:text-xs 2xl:text-sm font-semibold text-slate-800 hover:bg-white/80 transition-all">
                     Services
                 </button>
-                <button type="button" data-route="projects" class="nav-pill route-link px-3 2xl:px-4 py-1.5 2xl:py-2 rounded-full text-xs 2xl:text-sm font-semibold text-slate-800 hover:bg-white/80 transition-all">
-                    Vadodara Projects
+                <button type="button" data-route="projects" class="nav-pill route-link px-2.5 xl:px-3 2xl:px-4 py-1.5 2xl:py-2 rounded-full text-[11px] xl:text-xs 2xl:text-sm font-semibold text-slate-800 hover:bg-white/80 transition-all">
+                    Projects
                 </button>
-                <button type="button" data-route="about" class="nav-pill route-link px-3 2xl:px-4 py-1.5 2xl:py-2 rounded-full text-xs 2xl:text-sm font-semibold text-slate-800 hover:bg-white/80 transition-all">
-                    About &amp; Repair Lab
+                <button type="button" data-route="about" class="nav-pill route-link px-2.5 xl:px-3 2xl:px-4 py-1.5 2xl:py-2 rounded-full text-[11px] xl:text-xs 2xl:text-sm font-semibold text-slate-800 hover:bg-white/80 transition-all">
+                    About &amp; Lab
                 </button>
-                <button type="button" data-route="inquiry" class="nav-pill route-link px-3 2xl:px-4 py-1.5 2xl:py-2 rounded-full text-xs 2xl:text-sm font-semibold text-slate-800 hover:bg-white/80 transition-all">
+                <button type="button" data-route="inquiry" class="nav-pill route-link px-2.5 xl:px-3 2xl:px-4 py-1.5 2xl:py-2 rounded-full text-[11px] xl:text-xs 2xl:text-sm font-semibold text-slate-800 hover:bg-white/80 transition-all">
                     For Inquiry
                 </button>
             </div>
 
             <!-- Right: Compact Primary Actions (Overflow-safe across all widths) -->
-            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-                <button type="button" id="jump-inquiries-btn" class="admin-only px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-full text-xs font-extrabold bg-sumedha-navy hover:bg-apple-blue text-white shadow-sm transition-all flex items-center gap-1.5 whitespace-nowrap" title="Open Received Inquiries Inbox">
+            <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
+                <button type="button" id="jump-inquiries-btn" class="admin-only px-2 sm:px-2.5 py-1.5 rounded-full text-xs font-extrabold bg-sumedha-navy hover:bg-apple-blue text-white shadow-sm transition-all flex items-center gap-1 whitespace-nowrap" title="Open Received Inquiries Inbox">
                     <i class="fa-solid fa-inbox text-amber-300"></i>
                     <span class="hidden sm:inline">Inbox</span>
                     <span id="nav-inquiry-count" class="px-1.5 py-0.5 rounded-full bg-amber-500 text-slate-950 text-[10px] font-extrabold leading-none">0</span>
                 </button>
 
-                <button type="button" id="toggle-edit-mode-btn" class="admin-only px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-extrabold bg-amber-500 text-white shadow-md hover:bg-amber-600 transition-all flex items-center gap-1 whitespace-nowrap" title="Toggle Direct On-Page Photo &amp; Text Editing">
+                <button type="button" id="toggle-edit-mode-btn" class="admin-only px-2 sm:px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-extrabold bg-amber-500 text-white shadow-md hover:bg-amber-600 transition-all flex items-center gap-1 whitespace-nowrap" title="Toggle Direct On-Page Photo &amp; Text Editing">
                     <i class="fa-solid fa-pen-to-square"></i>
                     <span id="edit-mode-label">Edit: ON</span>
                 </button>
@@ -287,11 +291,6 @@
                     <i class="fa-solid fa-phone text-apple-blue"></i>
                     <span class="hidden 2xl:inline">Call Desk</span>
                 </a>
-
-                <button type="button" data-route="inquiry" class="route-link hidden 2xl:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-sumedha-navy hover:bg-apple-blue text-white text-xs xl:text-sm font-bold shadow-md transition-all whitespace-nowrap">
-                    <i class="fa-solid fa-paper-plane text-xs text-amber-300"></i>
-                    <span>For Inquiry</span>
-                </button>
             </div>
         </nav>
     </header>
@@ -329,35 +328,189 @@
     </div>
 
     <!-- ===================================================================== -->
-    <!-- MAIN CONTENT CONTAINER (5 STRICTLY ISOLATED PAGES)                    -->
+    <!-- MAIN CONTENT CONTAINER (DASHBOARD + 5 SITE PAGES)                     -->
     <!-- ===================================================================== -->
     <main id="universal-editable-root" class="max-w-[1440px] mx-auto px-3 sm:px-6 pt-4 sm:pt-6">
 
         <!-- ================================================================= -->
+        <!-- PAGE 0: ADMIN DASHBOARD (ADMIN ONLY — STRIPPED ON PUBLIC EXPORT)  -->
+        <!-- ================================================================= -->
+        <section id="page-dashboard" class="admin-only page-view active space-y-5 sm:space-y-6">
+            <!-- Dashboard Hero Banner -->
+            <div class="ios-glass-strong rounded-3xl sm:rounded-[2rem] p-4 sm:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div class="space-y-1.5 min-w-0">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="px-2.5 py-0.5 rounded-full bg-sumedha-navy text-amber-300 text-[10px] font-extrabold uppercase tracking-wider">Owner Console</span>
+                        <span id="dash-admin-email" class="text-xs font-bold text-slate-700 truncate">hardikrangani43@gmail.com</span>
+                    </div>
+                    <h1 class="font-display font-extrabold text-xl sm:text-3xl text-slate-950">Sumedha Admin Dashboard</h1>
+                    <p class="text-xs sm:text-sm text-slate-700">Manage live customer inquiries, update website text &amp; photos in real time, and publish clean updates.</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 shrink-0">
+                    <a href="index.html" target="_blank" rel="noopener" class="px-4 py-2.5 rounded-full bg-white/90 hover:bg-white text-sumedha-navy border border-white text-xs font-extrabold shadow-sm inline-flex items-center gap-1.5">
+                        <i class="fa-solid fa-arrow-up-right-from-square text-apple-blue"></i><span>Open Public Site</span>
+                    </a>
+                    <button type="button" data-route="home" class="route-link px-4 py-2.5 rounded-full bg-amber-500 hover:bg-amber-600 text-white text-xs font-extrabold shadow-md inline-flex items-center gap-1.5">
+                        <i class="fa-solid fa-pen-to-square"></i><span>Edit Site Live</span>
+                    </button>
+                    <button type="button" id="dash-publish-btn" class="px-4 py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-md inline-flex items-center gap-1.5">
+                        <i class="fa-solid fa-cloud-arrow-down"></i><span>Download index.html</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 6 Live Dashboard KPI Cards -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
+                <div class="ios-glass ios-card-hover rounded-2xl sm:rounded-3xl p-4">
+                    <div class="w-9 h-9 rounded-xl bg-apple-blue/15 text-apple-blue flex items-center justify-center mb-2"><i class="fa-solid fa-inbox"></i></div>
+                    <div id="dash-stat-total" class="font-display font-extrabold text-2xl text-slate-950">0</div>
+                    <div class="text-[11px] font-bold text-slate-700">Total Inquiries</div>
+                </div>
+                <div class="ios-glass ios-card-hover rounded-2xl sm:rounded-3xl p-4">
+                    <div class="w-9 h-9 rounded-xl bg-amber-500/20 text-amber-700 flex items-center justify-center mb-2"><i class="fa-solid fa-bell"></i></div>
+                    <div id="dash-stat-new" class="font-display font-extrabold text-2xl text-amber-800">0</div>
+                    <div class="text-[11px] font-bold text-slate-700">New Inquiries</div>
+                </div>
+                <div class="ios-glass ios-card-hover rounded-2xl sm:rounded-3xl p-4">
+                    <div class="w-9 h-9 rounded-xl bg-indigo-500/15 text-indigo-700 flex items-center justify-center mb-2"><i class="fa-solid fa-calendar-check"></i></div>
+                    <div id="dash-stat-scheduled" class="font-display font-extrabold text-2xl text-indigo-800">0</div>
+                    <div class="text-[11px] font-bold text-slate-700">Visits Scheduled</div>
+                </div>
+                <div class="ios-glass ios-card-hover rounded-2xl sm:rounded-3xl p-4">
+                    <div class="w-9 h-9 rounded-xl bg-emerald-500/20 text-emerald-700 flex items-center justify-center mb-2"><i class="fa-solid fa-circle-check"></i></div>
+                    <div id="dash-stat-completed" class="font-display font-extrabold text-2xl text-emerald-800">0</div>
+                    <div class="text-[11px] font-bold text-slate-700">Completed</div>
+                </div>
+                <div class="ios-glass ios-card-hover rounded-2xl sm:rounded-3xl p-4">
+                    <div class="w-9 h-9 rounded-xl bg-sumedha-navy/15 text-sumedha-navy flex items-center justify-center mb-2"><i class="fa-solid fa-handshake"></i></div>
+                    <div id="dash-stat-oems" class="font-display font-extrabold text-2xl text-sumedha-navy">20</div>
+                    <div class="text-[11px] font-bold text-slate-700">OEM Partners</div>
+                </div>
+                <div class="ios-glass ios-card-hover rounded-2xl sm:rounded-3xl p-4">
+                    <div class="w-9 h-9 rounded-xl bg-sumedha-crimson/15 text-sumedha-crimson flex items-center justify-center mb-2"><i class="fa-solid fa-building"></i></div>
+                    <div id="dash-stat-customers" class="font-display font-extrabold text-2xl text-sumedha-crimson">6</div>
+                    <div class="text-[11px] font-bold text-slate-700">Client Companies</div>
+                </div>
+            </div>
+
+            <!-- 2-Column Dashboard Workspace -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start">
+                <!-- Left 7 Columns: Live Inquiries Management -->
+                <div class="lg:col-span-7 ios-glass-strong rounded-3xl sm:rounded-[2rem] p-4 sm:p-7 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-700">Real-Time Cloud Inbox</span>
+                            <h2 class="font-display font-extrabold text-lg sm:text-xl text-slate-950">Customer Inquiries (<span id="dash-inquiry-count">0</span>)</h2>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button type="button" id="dash-export-csv-btn" class="hidden px-3 py-1.5 rounded-full bg-emerald-600/15 hover:bg-emerald-600/25 text-emerald-800 text-xs font-bold transition-all">
+                                <i class="fa-solid fa-file-csv mr-1"></i>Export CSV
+                            </button>
+                            <button type="button" id="dash-clear-all-btn" class="hidden px-3 py-1.5 rounded-full bg-sumedha-crimson/15 hover:bg-sumedha-crimson/25 text-sumedha-crimson text-xs font-bold transition-all">
+                                <i class="fa-solid fa-trash mr-1"></i>Clear All
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row gap-2">
+                        <div class="flex items-center gap-1 overflow-x-auto no-scrollbar bg-white/55 p-1 rounded-full border border-white">
+                            <button type="button" data-inq-filter="all" class="inq-filter-btn px-3 py-1 rounded-full text-[11px] font-bold bg-sumedha-navy text-white whitespace-nowrap">All</button>
+                            <button type="button" data-inq-filter="New" class="inq-filter-btn px-3 py-1 rounded-full text-[11px] font-semibold text-slate-800 whitespace-nowrap">New</button>
+                            <button type="button" data-inq-filter="Visit Scheduled" class="inq-filter-btn px-3 py-1 rounded-full text-[11px] font-semibold text-slate-800 whitespace-nowrap">Scheduled</button>
+                            <button type="button" data-inq-filter="Completed" class="inq-filter-btn px-3 py-1 rounded-full text-[11px] font-semibold text-slate-800 whitespace-nowrap">Completed</button>
+                        </div>
+                        <input type="search" id="dash-inquiry-search" placeholder="Search name, phone, area..." class="flex-1 px-3.5 py-1.5 rounded-full bg-white/85 border border-white text-xs font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-apple-blue">
+                    </div>
+
+                    <div id="dash-inquiries-list" class="space-y-3"></div>
+                </div>
+
+                <!-- Right 5 Columns: Quick Site Editor + Page Shortcuts -->
+                <div class="lg:col-span-5 space-y-5">
+                    <div class="ios-glass rounded-3xl sm:rounded-[2rem] p-4 sm:p-6 space-y-4">
+                        <div>
+                            <span class="text-[11px] font-extrabold uppercase tracking-wider text-apple-blue">Instant Cloud Update</span>
+                            <h2 class="font-display font-extrabold text-lg text-slate-950">Quick Contact &amp; Brand Editor</h2>
+                        </div>
+                        <form id="dash-quick-edit-form" class="space-y-3">
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-800 mb-1">Company Name</label>
+                                <input type="text" id="dash-company-name" class="w-full px-3.5 py-2.5 rounded-xl bg-white/90 border border-white text-xs font-semibold text-slate-900">
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                <div>
+                                    <label class="block text-[11px] font-bold text-slate-800 mb-1">Phone / WhatsApp</label>
+                                    <input type="text" id="dash-phone" class="w-full px-3.5 py-2.5 rounded-xl bg-white/90 border border-white text-xs font-semibold text-slate-900">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-bold text-slate-800 mb-1">Official Email</label>
+                                    <input type="email" id="dash-email" class="w-full px-3.5 py-2.5 rounded-xl bg-white/90 border border-white text-xs font-semibold text-slate-900">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-800 mb-1">Office Address</label>
+                                <input type="text" id="dash-address" class="w-full px-3.5 py-2.5 rounded-xl bg-white/90 border border-white text-xs font-semibold text-slate-900">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-800 mb-1">Hero Headline</label>
+                                <input type="text" id="dash-hero-title" class="w-full px-3.5 py-2.5 rounded-xl bg-white/90 border border-white text-xs font-semibold text-slate-900">
+                            </div>
+                            <button type="submit" class="w-full py-3 rounded-full bg-apple-blue hover:bg-apple-blueHover text-white text-xs font-extrabold shadow-md transition-all">
+                                <i class="fa-solid fa-cloud-arrow-up mr-1.5"></i>Save &amp; Sync Live
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="ios-glass rounded-3xl sm:rounded-[2rem] p-4 sm:p-6 space-y-3">
+                        <h3 class="font-display font-extrabold text-base text-slate-950">Jump to Inline Page Editor</h3>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button type="button" data-route="home" class="route-link ios-glass-tile hover:bg-white p-3 rounded-2xl text-left transition-all">
+                                <div class="text-xs font-extrabold text-sumedha-navy"><i class="fa-solid fa-house text-apple-blue mr-1.5"></i>Home</div>
+                                <div class="text-[10px] text-slate-600 mt-0.5">Hero, OEMs &amp; Clients</div>
+                            </button>
+                            <button type="button" data-route="services" class="route-link ios-glass-tile hover:bg-white p-3 rounded-2xl text-left transition-all">
+                                <div class="text-xs font-extrabold text-sumedha-navy"><i class="fa-solid fa-server text-amber-600 mr-1.5"></i>Services</div>
+                                <div class="text-[10px] text-slate-600 mt-0.5">6 Divisions &amp; Photos</div>
+                            </button>
+                            <button type="button" data-route="projects" class="route-link ios-glass-tile hover:bg-white p-3 rounded-2xl text-left transition-all">
+                                <div class="text-xs font-extrabold text-sumedha-navy"><i class="fa-solid fa-building-shield text-emerald-600 mr-1.5"></i>Projects</div>
+                                <div class="text-[10px] text-slate-600 mt-0.5">8 Vadodara Cases</div>
+                            </button>
+                            <button type="button" data-route="about" class="route-link ios-glass-tile hover:bg-white p-3 rounded-2xl text-left transition-all">
+                                <div class="text-xs font-extrabold text-sumedha-navy"><i class="fa-solid fa-screwdriver-wrench text-sumedha-crimson mr-1.5"></i>About &amp; Lab</div>
+                                <div class="text-[10px] text-slate-600 mt-0.5">Lab Photos &amp; AMC</div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
         <!-- PAGE 1: HOME                                                      -->
         <!-- ================================================================= -->
-        <section id="page-home" class="page-view active space-y-6 sm:space-y-8">
+        <section id="page-home" class="page-view space-y-5 sm:space-y-8">
             <!-- Hero Glass Showcase -->
-            <div class="ios-glass-strong rounded-[2.25rem] p-5 sm:p-8 lg:p-10">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center">
+            <div class="ios-glass-strong rounded-3xl sm:rounded-[2.25rem] p-4 sm:p-8 lg:p-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-7 lg:gap-10 items-center">
 
                     <!-- Left 6 Columns: Uncropped Crest Logo Badge + Vadodara Headline + CTAs -->
-                    <div class="lg:col-span-6 space-y-5">
+                    <div class="lg:col-span-6 space-y-4 sm:space-y-5">
                         <!-- Vadodara Doorstep Badge -->
-                        <div id="vadodara-doorstep-pill" class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/18 border border-amber-500/40 text-amber-950 text-[11px] sm:text-xs font-extrabold">
+                        <div id="vadodara-doorstep-pill" class="inline-flex flex-wrap items-center gap-2 px-3 py-1.5 rounded-full bg-amber-500/18 border border-amber-500/40 text-amber-950 text-[11px] sm:text-xs font-extrabold">
                             <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0"></span>
                             <span>On-Site Engineer Visits &amp; Complete IT Solutions Across Vadodara &amp; GIDC</span>
                         </div>
 
                         <!-- Large Dedicated Uncropped SUMEDHA Logo Showcase Card -->
-                        <div class="ios-glass-tile rounded-[1.75rem] p-4 sm:p-5 flex flex-col sm:flex-row items-center gap-4">
+                        <div class="ios-glass-tile rounded-2xl sm:rounded-[1.75rem] p-3 sm:p-5 flex flex-row items-center gap-3 sm:gap-4">
                             <div class="relative group shrink-0">
-                                <div class="logo-badge rounded-2xl p-2.5 flex items-center justify-center">
+                                <div class="logo-badge rounded-xl sm:rounded-2xl p-1.5 sm:p-2.5 flex items-center justify-center">
                                     <img
                                         data-img-key="brandLogo"
                                         src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 72'%3E%3Crect width='220' height='72' rx='14' fill='%23ffffff'/%3E%3Crect x='8' y='12' width='48' height='48' rx='12' fill='%230A2463'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-size='28' fill='%23FBBF24'%3ES%3C/text%3E%3Ctext x='66' y='35' font-family='Arial,sans-serif' font-weight='900' font-size='21' fill='%230A2463' letter-spacing='0.6'%3ESUMEDHA%3C/text%3E%3Ctext x='66' y='52' font-family='Arial,sans-serif' font-weight='800' font-size='10.5' fill='%23C81D25' letter-spacing='1.2'%3ETECH INFRA%3C/text%3E%3C/svg%3E"
                                         alt="Sumedha Tech Infra Full Crest Logo"
-                                        class="h-16 sm:h-20 w-auto max-w-[220px] sm:max-w-[260px] object-contain"
+                                        class="h-12 sm:h-20 w-auto max-w-[110px] sm:max-w-[240px] object-contain"
                                     >
                                 </div>
                                 <!-- Direct On-Page Change Logo Button -->
@@ -365,25 +518,25 @@
                                     <i class="fa-solid fa-camera mr-1"></i>Change Logo
                                 </button>
                             </div>
-                            <div class="text-center sm:text-left space-y-1">
-                                <div id="hero-company-title" data-setting-key="companyName" contenteditable="false" class="editable-text-target font-display font-extrabold text-xl sm:text-2xl text-sumedha-navy tracking-tight">
+                            <div class="text-left space-y-0.5 sm:space-y-1 min-w-0">
+                                <div id="hero-company-title" data-setting-key="companyName" contenteditable="false" class="editable-text-target font-display font-extrabold text-base sm:text-2xl text-sumedha-navy tracking-tight truncate">
                                     SUMEDHA TECH INFRA
                                 </div>
-                                <p id="hero-company-tagline" data-setting-key="tagline" contenteditable="false" class="editable-text-target text-xs sm:text-sm font-bold italic text-sumedha-crimson">
+                                <p id="hero-company-tagline" data-setting-key="tagline" contenteditable="false" class="editable-text-target text-[11px] sm:text-sm font-bold italic text-sumedha-crimson">
                                     “Sumedha – A Symbol of Quality &amp; Excellence.”
                                 </p>
-                                <p class="text-xs text-slate-700 font-medium">
+                                <p class="text-[11px] sm:text-xs text-slate-700 font-medium leading-snug">
                                     Authorized Sales • Turnkey Installation • Chip-Level Repair • SLA AMC across Vadodara
                                 </p>
                             </div>
                         </div>
 
                         <!-- Main Hero Headline & Subheadline (Click-to-Edit in Edit Mode) -->
-                        <div class="space-y-3">
-                            <h1 id="hero-main-headline" data-setting-key="heroTitle" contenteditable="false" class="editable-text-target font-display font-extrabold text-2xl sm:text-4xl xl:text-[42px] text-slate-950 leading-[1.15] tracking-tight">
+                        <div class="space-y-2 sm:space-y-3">
+                            <h1 id="hero-main-headline" data-setting-key="heroTitle" contenteditable="false" class="editable-text-target font-display font-extrabold text-xl sm:text-4xl xl:text-[42px] text-slate-950 leading-[1.18] tracking-tight">
                                 Enterprise IT Infrastructure, Surveillance &amp; Power Solutions Across Vadodara
                             </h1>
-                            <p id="hero-main-subheadline" data-setting-key="heroSubtitle" contenteditable="false" class="editable-text-target text-sm sm:text-base text-slate-800 leading-relaxed font-medium">
+                            <p id="hero-main-subheadline" data-setting-key="heroSubtitle" contenteditable="false" class="editable-text-target text-xs sm:text-base text-slate-800 leading-relaxed font-medium">
                                 From Alkapuri corporate offices to Makarpura, Savli &amp; Waghodia GIDC plants — our engineers visit your site in Vadodara to deploy, configure &amp; repair CCTV, Workstations, Laptops, Servers, Softwares &amp; Online UPS.
                             </p>
                         </div>
@@ -699,7 +852,7 @@
                         <h1 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-950 mt-0.5">Complete Sales, On-Site Setup, Repair &amp; AMC</h1>
                         <p class="text-xs sm:text-sm text-slate-700 mt-1">Select any of our 6 specialized divisions below to inspect real-world photos, included deliverables, and technical specifications.</p>
                     </div>
-                    <button type="button" data-route="inquiry" class="route-link px-6 py-3 rounded-full bg-apple-blue hover:bg-apple-blueHover text-white text-xs sm:text-sm font-bold shadow-md transition-all self-start lg:self-auto shrink-0">
+                    <button type="button" data-route="inquiry" class="route-link hidden lg:inline-flex px-6 py-3 rounded-full bg-apple-blue hover:bg-apple-blueHover text-white text-xs sm:text-sm font-bold shadow-md transition-all self-start lg:self-auto shrink-0">
                         <i class="fa-solid fa-paper-plane mr-1.5"></i>For Inquiry
                     </button>
                 </div>
@@ -1317,23 +1470,27 @@
     <!-- ===================================================================== -->
     <nav class="lg:hidden fixed bottom-2 inset-x-2 z-50 ios-glass-strong rounded-[1.5rem] px-1.5 py-1.5 shadow-2xl" style="padding-bottom: max(0.375rem, env(safe-area-inset-bottom));">
         <div class="grid grid-cols-5 gap-1">
-            <button type="button" data-route="home" class="mobile-tab route-link flex flex-col items-center justify-center py-1.5 rounded-2xl text-apple-blue bg-white/85 font-extrabold transition-all">
+            <button type="button" data-route="dashboard" class="admin-only mobile-tab route-link flex flex-col items-center justify-center py-1.5 rounded-2xl bg-apple-blue text-white shadow-md font-extrabold transition-all">
+                <i class="fa-solid fa-gauge-high text-sm"></i>
+                <span class="text-[10px] mt-0.5">Dashboard</span>
+            </button>
+            <button type="button" data-route="home" class="mobile-tab route-link flex flex-col items-center justify-center py-1.5 rounded-2xl text-slate-700 hover:bg-white/60 font-semibold transition-all">
                 <i class="fa-solid fa-house text-sm"></i>
                 <span class="text-[10px] mt-0.5">Home</span>
             </button>
-            <button type="button" data-route="services" class="mobile-tab route-link flex flex-col items-center justify-center py-1.5 rounded-2xl text-slate-700 font-semibold transition-all">
+            <button type="button" data-route="services" class="mobile-tab route-link flex flex-col items-center justify-center py-1.5 rounded-2xl text-slate-700 hover:bg-white/60 font-semibold transition-all">
                 <i class="fa-solid fa-server text-sm"></i>
                 <span class="text-[10px] mt-0.5">Services</span>
             </button>
-            <button type="button" data-route="projects" class="mobile-tab route-link flex flex-col items-center justify-center py-1.5 rounded-2xl text-slate-700 font-semibold transition-all">
+            <button type="button" data-route="projects" class="mobile-tab route-link flex flex-col items-center justify-center py-1.5 rounded-2xl text-slate-700 hover:bg-white/60 font-semibold transition-all">
                 <i class="fa-solid fa-building-shield text-sm"></i>
                 <span class="text-[10px] mt-0.5">Projects</span>
             </button>
-            <button type="button" data-route="about" class="mobile-tab route-link flex flex-col items-center justify-center py-1.5 rounded-2xl text-slate-700 font-semibold transition-all">
+            <button type="button" data-route="about" class="hidden mobile-tab route-link">
                 <i class="fa-solid fa-screwdriver-wrench text-sm"></i>
                 <span class="text-[10px] mt-0.5">About</span>
             </button>
-            <button type="button" data-route="inquiry" class="mobile-tab route-link flex flex-col items-center justify-center py-1.5 rounded-2xl text-slate-700 font-semibold transition-all">
+            <button type="button" data-route="inquiry" class="mobile-tab route-link flex flex-col items-center justify-center py-1.5 rounded-2xl text-slate-700 hover:bg-white/60 font-semibold transition-all">
                 <i class="fa-solid fa-paper-plane text-sm"></i>
                 <span class="text-[10px] mt-0.5">Inquiry</span>
             </button>
@@ -1896,15 +2053,21 @@
                 document.querySelectorAll('.nav-pill').forEach(pill => {
                     const isMatch = pill.getAttribute('data-route') === route;
                     pill.className = isMatch
-                        ? 'nav-pill route-link px-3 2xl:px-4 py-1.5 2xl:py-2 rounded-full text-xs 2xl:text-sm font-bold bg-apple-blue text-white shadow-sm transition-all'
-                        : 'nav-pill route-link px-3 2xl:px-4 py-1.5 2xl:py-2 rounded-full text-xs 2xl:text-sm font-semibold text-slate-800 hover:bg-white/80 transition-all';
+                        ? `${pill.classList.contains('admin-only') ? 'admin-only ' : ''}nav-pill route-link px-2.5 xl:px-3 2xl:px-4 py-1.5 2xl:py-2 rounded-full text-[11px] xl:text-xs 2xl:text-sm font-bold bg-apple-blue text-white shadow-sm transition-all`
+                        : `${pill.classList.contains('admin-only') ? 'admin-only ' : ''}nav-pill route-link px-2.5 xl:px-3 2xl:px-4 py-1.5 2xl:py-2 rounded-full text-[11px] xl:text-xs 2xl:text-sm font-semibold text-slate-800 hover:bg-white/80 transition-all`;
                 });
 
                 document.querySelectorAll('.mobile-tab').forEach(tab => {
-                    const isMatch = tab.getAttribute('data-route') === route;
+                    const tRoute = tab.getAttribute('data-route');
+                    if (tRoute === 'about') {
+                        tab.className = 'hidden mobile-tab route-link';
+                        return;
+                    }
+                    const isMatch = tRoute === route;
+                    const prefix = tab.classList.contains('admin-only') ? 'admin-only ' : '';
                     tab.className = isMatch
-                        ? 'mobile-tab route-link flex flex-col items-center justify-center py-1.5 rounded-2xl text-apple-blue bg-white/85 font-extrabold transition-all'
-                        : 'mobile-tab route-link flex flex-col items-center justify-center py-1.5 rounded-2xl text-slate-700 font-semibold transition-all';
+                        ? `${prefix}mobile-tab route-link flex flex-col items-center justify-center py-1.5 rounded-2xl bg-apple-blue text-white shadow-md font-extrabold transition-all`
+                        : `${prefix}mobile-tab route-link flex flex-col items-center justify-center py-1.5 rounded-2xl text-slate-700 hover:bg-white/60 font-semibold transition-all`;
                 });
 
                 if (route === 'inquiry' && preselectService) {
@@ -2443,20 +2606,48 @@
                 });
             }
 
+            function updateDashboardOverview() {
+                const { appState } = window.__SumedhaCore;
+                const inqs = appState.inquiries || [];
+                const setElText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = String(val); };
+                setElText('dash-stat-total', inqs.length);
+                setElText('dash-stat-new', inqs.filter(x => x.status === 'New').length);
+                setElText('dash-stat-scheduled', inqs.filter(x => x.status === 'Visit Scheduled').length);
+                setElText('dash-stat-completed', inqs.filter(x => x.status === 'Completed').length);
+                setElText('dash-stat-oems', (appState.oemPartners || []).length);
+                setElText('dash-stat-customers', (appState.customers || []).length);
+
+                const s = appState.settings;
+                const setVal = (id, v) => { const el = document.getElementById(id); if (el && document.activeElement !== el) el.value = v || ''; };
+                setVal('dash-company-name', s.companyName);
+                setVal('dash-phone', s.phone);
+                setVal('dash-email', s.email);
+                setVal('dash-address', s.address);
+                setVal('dash-hero-title', s.heroTitle);
+            }
+
             function renderSavedInquiries() {
                 const { appState, persistState, escapeHtml, showDynamicIslandToast } = window.__SumedhaCore;
                 const listEl = document.getElementById('saved-inquiries-list');
+                const dashListEl = document.getElementById('dash-inquiries-list');
                 const badgeEl = document.getElementById('inquiry-count-badge');
+                const dashBadgeEl = document.getElementById('dash-inquiry-count');
                 const navBadgeEl = document.getElementById('nav-inquiry-count');
                 const clearBtn = document.getElementById('clear-all-inquiries-btn');
+                const dashClearBtn = document.getElementById('dash-clear-all-btn');
                 const csvBtn = document.getElementById('export-inquiries-csv-btn');
-                if (!listEl || !badgeEl || !clearBtn) return;
+                const dashCsvBtn = document.getElementById('dash-export-csv-btn');
+
+                updateDashboardOverview();
 
                 const total = appState.inquiries.length;
-                badgeEl.textContent = String(total);
+                if (badgeEl) badgeEl.textContent = String(total);
+                if (dashBadgeEl) dashBadgeEl.textContent = String(total);
                 if (navBadgeEl) navBadgeEl.textContent = String(total);
-                clearBtn.classList.toggle('hidden', total === 0);
+                if (clearBtn) clearBtn.classList.toggle('hidden', total === 0);
+                if (dashClearBtn) dashClearBtn.classList.toggle('hidden', total === 0);
                 if (csvBtn) csvBtn.classList.toggle('hidden', total === 0);
+                if (dashCsvBtn) dashCsvBtn.classList.toggle('hidden', total === 0);
 
                 const q = inquirySearchQuery.toLowerCase();
                 const filtered = appState.inquiries.filter(item => {
@@ -2465,96 +2656,99 @@
                     return statusOk && searchOk;
                 });
 
+                let html = '';
                 if (total === 0) {
-                    listEl.innerHTML = `
+                    html = `
                         <div class="ios-glass-tile rounded-2xl p-4 text-xs text-slate-700 font-medium text-center">
                             No saved inquiries yet. Submitted customer inquiries will appear here live.
                         </div>
                     `;
-                    return;
-                }
-
-                if (filtered.length === 0) {
-                    listEl.innerHTML = `
+                } else if (filtered.length === 0) {
+                    html = `
                         <div class="ios-glass-tile rounded-2xl p-4 text-xs text-slate-700 font-medium text-center">
                             No inquiries match your filter/search.
                         </div>
                     `;
-                    return;
+                } else {
+                    html = filtered.map(item => {
+                        const cleanDigits = String(item.phone || '').replace(/[^0-9]/g, '');
+                        const waReplyText = `Hello ${item.name}, thank you for contacting ${appState.settings.companyName} Vadodara regarding ${(item.services || []).join(', ')}.`;
+                        return `
+                            <div class="ios-glass-tile rounded-2xl p-4 space-y-2 border border-white">
+                                <div class="flex flex-wrap items-start justify-between gap-2">
+                                    <div class="min-w-0">
+                                        <div class="font-display font-extrabold text-sm text-slate-950 break-words">
+                                            ${escapeHtml(item.name)} ${item.company ? `<span class="text-xs font-semibold text-slate-600">• ${escapeHtml(item.company)}</span>` : ''}
+                                        </div>
+                                        <div class="text-xs font-bold text-amber-800 mt-0.5">
+                                            <i class="fa-solid fa-location-dot mr-1 text-sumedha-crimson"></i>${escapeHtml(item.area)}
+                                            <span class="mx-1.5 text-slate-400">|</span>
+                                            <i class="fa-solid fa-phone mr-1 text-apple-blue"></i>${escapeHtml(item.phone)}
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-1.5">
+                                        ${cleanDigits ? `<a href="https://wa.me/${cleanDigits}?text=${encodeURIComponent(waReplyText)}" target="_blank" rel="noopener" class="w-7 h-7 rounded-full bg-emerald-600/15 hover:bg-emerald-600 hover:text-white text-emerald-700 text-xs flex items-center justify-center transition-all" title="Reply on WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>` : ''}
+                                        <select data-inq-status="${escapeHtml(item.id)}" class="px-2.5 py-1 rounded-full bg-white/95 border border-white text-[11px] font-extrabold text-sumedha-navy shadow-sm">
+                                            <option value="New" ${item.status === 'New' ? 'selected' : ''}>New</option>
+                                            <option value="Visit Scheduled" ${item.status === 'Visit Scheduled' ? 'selected' : ''}>Visit Scheduled</option>
+                                            <option value="Completed" ${item.status === 'Completed' ? 'selected' : ''}>Completed</option>
+                                        </select>
+                                        <button type="button" data-del-inq="${escapeHtml(item.id)}" class="w-7 h-7 rounded-full bg-sumedha-crimson/15 hover:bg-sumedha-crimson hover:text-white text-sumedha-crimson text-xs flex items-center justify-center transition-all" title="Delete Inquiry">
+                                            <i class="fa-solid fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="flex flex-wrap gap-1.5">
+                                    ${(item.services || []).map(s => `<span class="px-2.5 py-0.5 rounded-full bg-apple-blue/15 text-apple-blue text-[10px] font-extrabold">${escapeHtml(s)}</span>`).join('')}
+                                    <span class="px-2.5 py-0.5 rounded-full bg-slate-900/10 text-slate-800 text-[10px] font-bold">${escapeHtml(item.scale)}</span>
+                                </div>
+                                ${item.notes ? `<p class="text-xs text-slate-700 bg-white/55 rounded-xl p-2.5 border border-white/70 break-words">${escapeHtml(item.notes)}</p>` : ''}
+                                <div class="text-[10px] font-semibold text-slate-500">Submitted: ${escapeHtml(item.createdAt)}</div>
+                            </div>
+                        `;
+                    }).join('');
                 }
 
-                listEl.innerHTML = filtered.map(item => {
-                    const cleanDigits = String(item.phone || '').replace(/[^0-9]/g, '');
-                    const waReplyText = `Hello ${item.name}, thank you for contacting ${appState.settings.companyName} Vadodara regarding ${(item.services || []).join(', ')}.`;
-                    return `
-                        <div class="ios-glass-tile rounded-2xl p-4 space-y-2 border border-white">
-                            <div class="flex flex-wrap items-start justify-between gap-2">
-                                <div>
-                                    <div class="font-display font-extrabold text-sm text-slate-950">
-                                        ${escapeHtml(item.name)} ${item.company ? `<span class="text-xs font-semibold text-slate-600">• ${escapeHtml(item.company)}</span>` : ''}
-                                    </div>
-                                    <div class="text-xs font-bold text-amber-800 mt-0.5">
-                                        <i class="fa-solid fa-location-dot mr-1 text-sumedha-crimson"></i>${escapeHtml(item.area)}
-                                        <span class="mx-1.5 text-slate-400">|</span>
-                                        <i class="fa-solid fa-phone mr-1 text-apple-blue"></i>${escapeHtml(item.phone)}
-                                    </div>
-                                </div>
-                                <div class="flex items-center gap-1.5">
-                                    ${cleanDigits ? `<a href="https://wa.me/${cleanDigits}?text=${encodeURIComponent(waReplyText)}" target="_blank" rel="noopener" class="w-7 h-7 rounded-full bg-emerald-600/15 hover:bg-emerald-600 hover:text-white text-emerald-700 text-xs flex items-center justify-center transition-all" title="Reply on WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>` : ''}
-                                    <select data-inq-status="${escapeHtml(item.id)}" class="px-2.5 py-1 rounded-full bg-white/95 border border-white text-[11px] font-extrabold text-sumedha-navy shadow-sm">
-                                        <option value="New" ${item.status === 'New' ? 'selected' : ''}>New</option>
-                                        <option value="Visit Scheduled" ${item.status === 'Visit Scheduled' ? 'selected' : ''}>Visit Scheduled</option>
-                                        <option value="Completed" ${item.status === 'Completed' ? 'selected' : ''}>Completed</option>
-                                    </select>
-                                    <button type="button" data-del-inq="${escapeHtml(item.id)}" class="w-7 h-7 rounded-full bg-sumedha-crimson/15 hover:bg-sumedha-crimson hover:text-white text-sumedha-crimson text-xs flex items-center justify-center transition-all" title="Delete Inquiry">
-                                        <i class="fa-solid fa-trash"></i>
-                                    </button>
-                                </div>
-                            </div>
-                            <div class="flex flex-wrap gap-1.5">
-                                ${(item.services || []).map(s => `<span class="px-2.5 py-0.5 rounded-full bg-apple-blue/15 text-apple-blue text-[10px] font-extrabold">${escapeHtml(s)}</span>`).join('')}
-                                <span class="px-2.5 py-0.5 rounded-full bg-slate-900/10 text-slate-800 text-[10px] font-bold">${escapeHtml(item.scale)}</span>
-                            </div>
-                            ${item.notes ? `<p class="text-xs text-slate-700 bg-white/55 rounded-xl p-2.5 border border-white/70">${escapeHtml(item.notes)}</p>` : ''}
-                            <div class="text-[10px] font-semibold text-slate-500">Submitted: ${escapeHtml(item.createdAt)}</div>
-                        </div>
-                    `;
-                }).join('');
+                [listEl, dashListEl].forEach(container => {
+                    if (!container) return;
+                    container.innerHTML = html;
 
-                listEl.querySelectorAll('[data-inq-status]').forEach(sel => {
-                    sel.addEventListener('change', async () => {
-                        const id = sel.getAttribute('data-inq-status');
-                        const newStatus = sel.value;
-                        if (typeof window.__SumedhaCloudAdmin?.updateInquiryStatus === 'function') {
-                            try {
-                                await window.__SumedhaCloudAdmin.updateInquiryStatus(id, newStatus);
+                    container.querySelectorAll('[data-inq-status]').forEach(sel => {
+                        sel.addEventListener('change', async () => {
+                            const id = sel.getAttribute('data-inq-status');
+                            const newStatus = sel.value;
+                            if (typeof window.__SumedhaCloudAdmin?.updateInquiryStatus === 'function') {
+                                try {
+                                    await window.__SumedhaCloudAdmin.updateInquiryStatus(id, newStatus);
+                                    showDynamicIslandToast(`Status updated to "${newStatus}".`, 'Status Updated');
+                                    return;
+                                } catch (err) {}
+                            }
+                            const target = appState.inquiries.find(x => x.id === id);
+                            if (target) {
+                                target.status = newStatus;
+                                persistState();
+                                renderSavedInquiries();
                                 showDynamicIslandToast(`Status updated to "${newStatus}".`, 'Status Updated');
-                                return;
-                            } catch (err) {}
-                        }
-                        const target = appState.inquiries.find(x => x.id === id);
-                        if (target) {
-                            target.status = newStatus;
-                            persistState();
-                            showDynamicIslandToast(`Status updated to "${newStatus}".`, 'Status Updated');
-                        }
+                            }
+                        });
                     });
-                });
 
-                listEl.querySelectorAll('[data-del-inq]').forEach(btn => {
-                    btn.addEventListener('click', async () => {
-                        const id = btn.getAttribute('data-del-inq');
-                        if (typeof window.__SumedhaCloudAdmin?.deleteInquiry === 'function') {
-                            try {
-                                await window.__SumedhaCloudAdmin.deleteInquiry(id);
-                                showDynamicIslandToast('Inquiry deleted from cloud.', 'Removed');
-                                return;
-                            } catch (err) {}
-                        }
-                        appState.inquiries = appState.inquiries.filter(x => x.id !== id);
-                        persistState();
-                        renderSavedInquiries();
-                        showDynamicIslandToast('Inquiry deleted.', 'Removed');
+                    container.querySelectorAll('[data-del-inq]').forEach(btn => {
+                        btn.addEventListener('click', async () => {
+                            const id = btn.getAttribute('data-del-inq');
+                            if (typeof window.__SumedhaCloudAdmin?.deleteInquiry === 'function') {
+                                try {
+                                    await window.__SumedhaCloudAdmin.deleteInquiry(id);
+                                    showDynamicIslandToast('Inquiry deleted from cloud.', 'Removed');
+                                    return;
+                                } catch (err) {}
+                            }
+                            appState.inquiries = appState.inquiries.filter(x => x.id !== id);
+                            persistState();
+                            renderSavedInquiries();
+                            showDynamicIslandToast('Inquiry deleted.', 'Removed');
+                        });
                     });
                 });
             }
@@ -2596,6 +2790,19 @@
                 clone.querySelectorAll('.page-view').forEach(sec => sec.classList.remove('active'));
                 const homeSec = clone.querySelector('#page-home');
                 if (homeSec) homeSec.classList.add('active');
+
+                const homeNav = clone.querySelector('.nav-pill[data-route="home"]');
+                if (homeNav) {
+                    homeNav.className = 'nav-pill route-link px-2.5 xl:px-4 py-1.5 xl:py-2 rounded-full text-[11px] xl:text-sm font-bold bg-apple-blue text-white shadow-sm transition-all';
+                }
+                const aboutTab = clone.querySelector('.mobile-tab[data-route="about"]');
+                if (aboutTab) {
+                    aboutTab.className = 'mobile-tab route-link flex flex-col items-center justify-center py-1.5 rounded-2xl text-slate-700 hover:bg-white/60 font-semibold transition-all';
+                }
+                const homeTab = clone.querySelector('.mobile-tab[data-route="home"]');
+                if (homeTab) {
+                    homeTab.className = 'mobile-tab route-link flex flex-col items-center justify-center py-1.5 rounded-2xl bg-apple-blue text-white shadow-md font-extrabold transition-all';
+                }
 
                 const successBox = clone.querySelector('#public-inquiry-success');
                 if (successBox) successBox.classList.add('hidden');
@@ -2673,8 +2880,8 @@
 
             window.__SumedhaAdminHooks = {
                 onServiceDetailRendered: decorateServiceGalleryForAdmin,
-                onOEMsRendered: decorateOEMsForAdmin,
-                onCustomersRendered: decorateCustomersForAdmin,
+                onOEMsRendered: () => { decorateOEMsForAdmin(); updateDashboardOverview(); },
+                onCustomersRendered: () => { decorateCustomersForAdmin(); updateDashboardOverview(); },
                 onImagesApplied: syncInlineResetBadges,
                 onInquirySubmitted: renderSavedInquiries,
                 applyCloudConfig: (data) => {
@@ -2691,6 +2898,7 @@
                     renderCustomerCompanies();
                     renderServiceDetail(getActiveServiceIndex());
                     applyEditModeState();
+                    updateDashboardOverview();
                 },
                 applyCloudImages: (imagesMap) => {
                     const { appState, applyImagesToDOM, renderServiceDetail, getActiveServiceIndex, persistState } = window.__SumedhaCore;
@@ -2710,6 +2918,8 @@
                         lockScreen.classList.add('hidden');
                         authErrorEl.classList.add('hidden');
                         signOutErrorBtn.classList.add('hidden');
+                        const emailBadge = document.getElementById('dash-admin-email');
+                        if (emailBadge) emailBadge.textContent = user.email;
                         window.__SumedhaCore?.showDynamicIslandToast(`Signed in as ${user.email}`, 'Admin Unlocked');
                     } else if (user && !authorized) {
                         lockScreen.classList.remove('hidden');
@@ -2735,6 +2945,7 @@
                     syncInlineResetBadges();
                     renderSavedInquiries();
                     applyEditModeState();
+                    updateDashboardOverview();
                 }
             };
 
@@ -2756,16 +2967,28 @@
             });
 
             document.getElementById('jump-inquiries-btn').addEventListener('click', () => {
-                window.__SumedhaCore.navigateToPage('inquiry');
-                setTimeout(() => {
-                    const panel = document.getElementById('saved-inquiries-panel');
-                    if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }, 150);
+                window.__SumedhaCore.navigateToPage('dashboard');
             });
 
             document.getElementById('publish-public-btn').addEventListener('click', handlePublishPublicSite);
+            document.getElementById('dash-publish-btn').addEventListener('click', handlePublishPublicSite);
             document.getElementById('ribbon-publish-btn').addEventListener('click', handlePublishPublicSite);
             document.getElementById('modal-publish-btn').addEventListener('click', handlePublishPublicSite);
+
+            document.getElementById('dash-quick-edit-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const { appState, DEFAULT_SETTINGS, persistState, applySettingsToDOM, showDynamicIslandToast } = window.__SumedhaCore;
+                appState.settings.companyName = document.getElementById('dash-company-name').value.trim() || DEFAULT_SETTINGS.companyName;
+                appState.settings.phone = document.getElementById('dash-phone').value.trim() || DEFAULT_SETTINGS.phone;
+                appState.settings.email = document.getElementById('dash-email').value.trim() || DEFAULT_SETTINGS.email;
+                appState.settings.address = document.getElementById('dash-address').value.trim() || DEFAULT_SETTINGS.address;
+                appState.settings.heroTitle = document.getElementById('dash-hero-title').value.trim() || DEFAULT_SETTINGS.heroTitle;
+                persistState();
+                syncConfigNow();
+                applySettingsToDOM();
+                updateDashboardOverview();
+                showDynamicIslandToast('Brand & contact changes synced live to public site!', 'Dashboard Saved');
+            });
 
             document.addEventListener('focusout', (e) => {
                 if (!editModeEnabled) return;
@@ -2998,20 +3221,27 @@
                 btn.addEventListener('click', () => {
                     inquiryStatusFilter = btn.getAttribute('data-inq-filter');
                     document.querySelectorAll('.inq-filter-btn').forEach(b => {
-                        b.className = b === btn
-                            ? 'inq-filter-btn px-3 py-1 rounded-full text-[11px] font-bold bg-sumedha-navy text-white'
-                            : 'inq-filter-btn px-3 py-1 rounded-full text-[11px] font-semibold text-slate-800';
+                        const active = b.getAttribute('data-inq-filter') === inquiryStatusFilter;
+                        b.className = active
+                            ? 'inq-filter-btn px-3 py-1 rounded-full text-[11px] font-bold bg-sumedha-navy text-white whitespace-nowrap'
+                            : 'inq-filter-btn px-3 py-1 rounded-full text-[11px] font-semibold text-slate-800 whitespace-nowrap';
                     });
                     renderSavedInquiries();
                 });
             });
 
-            document.getElementById('inquiry-search-input').addEventListener('input', (e) => {
+            const handleSearchInput = (e) => {
                 inquirySearchQuery = e.target.value.trim();
+                const s1 = document.getElementById('inquiry-search-input');
+                const s2 = document.getElementById('dash-inquiry-search');
+                if (s1 && s1 !== e.target) s1.value = e.target.value;
+                if (s2 && s2 !== e.target) s2.value = e.target.value;
                 renderSavedInquiries();
-            });
+            };
+            document.getElementById('inquiry-search-input').addEventListener('input', handleSearchInput);
+            document.getElementById('dash-inquiry-search').addEventListener('input', handleSearchInput);
 
-            document.getElementById('clear-all-inquiries-btn').addEventListener('click', async () => {
+            const handleClearAllInquiries = async () => {
                 const { appState, persistState, showDynamicIslandToast } = window.__SumedhaCore;
                 if (typeof window.__SumedhaCloudAdmin?.clearAllInquiries === 'function') {
                     try {
@@ -3024,9 +3254,11 @@
                 persistState();
                 renderSavedInquiries();
                 showDynamicIslandToast('All saved inquiries cleared.', 'Inbox Cleared');
-            });
+            };
+            document.getElementById('clear-all-inquiries-btn').addEventListener('click', handleClearAllInquiries);
+            document.getElementById('dash-clear-all-btn').addEventListener('click', handleClearAllInquiries);
 
-            document.getElementById('export-inquiries-csv-btn').addEventListener('click', () => {
+            const handleExportCsv = () => {
                 const { appState, showDynamicIslandToast } = window.__SumedhaCore;
                 if (!appState.inquiries.length) return;
                 const csvCell = (val) => `"${String(val ?? '').replace(/"/g, '""')}"`;
@@ -3047,7 +3279,9 @@
                 const csvContent = rows.map(r => r.map(csvCell).join(',')).join('\n');
                 downloadTextFile('sumedha_inquiries.csv', csvContent, 'text/csv;charset=utf-8');
                 showDynamicIslandToast('Inquiries exported to CSV file.', 'CSV Exported');
-            });
+            };
+            document.getElementById('export-inquiries-csv-btn').addEventListener('click', handleExportCsv);
+            document.getElementById('dash-export-csv-btn').addEventListener('click', handleExportCsv);
 
             const settingsModal = document.getElementById('settings-modal');
 
