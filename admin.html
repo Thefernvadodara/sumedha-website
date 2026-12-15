@@ -65,6 +65,9 @@
             transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
             will-change: transform, opacity;
         }
+        .smart-header > nav {
+            background: rgba(255, 255, 255, 0.82);
+        }
         .smart-header.header-hidden {
             transform: translate3d(0, calc(-100% - 20px), 0);
             opacity: 0;
@@ -267,8 +270,8 @@
                         class="h-6 sm:h-9 w-auto max-w-[68px] sm:max-w-[115px] object-contain"
                     >
                 </div>
-                <div class="leading-tight min-w-0">
-                    <div id="nav-brand-name" class="font-display font-extrabold text-[11px] sm:text-xs xl:text-sm 2xl:text-base tracking-tight text-sumedha-navy truncate max-w-[74px] sm:max-w-[130px] lg:max-w-[85px] xl:max-w-[170px] 2xl:max-w-none">SUMEDHA TECH INFRA</div>
+                <div class="block lg:hidden xl:block leading-tight min-w-0">
+                    <div id="nav-brand-name" class="font-display font-extrabold text-[11px] sm:text-xs xl:text-sm 2xl:text-base tracking-tight text-sumedha-navy truncate max-w-[74px] sm:max-w-[130px] xl:max-w-[170px] 2xl:max-w-none">SUMEDHA TECH INFRA</div>
                     <div class="text-[9px] sm:text-[10px] xl:text-[11px] font-semibold text-amber-700 flex items-center gap-1 truncate">
                         <i class="fa-solid fa-shield-halved text-[9px] text-sumedha-crimson shrink-0"></i>
                         <span class="hidden sm:inline">Admin Console</span>
@@ -301,10 +304,6 @@
 
             <!-- Right: Compact Primary Actions (Overflow-safe across all widths) -->
             <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
-                <button type="button" id="nav-wallpaper-btn" class="admin-only w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-indigo-600/15 hover:bg-indigo-600 hover:text-white text-indigo-700 border border-indigo-200/80 text-xs flex items-center justify-center shadow-sm transition-all" title="Change Website Wallpaper">
-                    <i class="fa-solid fa-image"></i>
-                </button>
-
                 <button type="button" id="jump-inquiries-btn" class="admin-only px-2 sm:px-2.5 py-1.5 rounded-full text-xs font-extrabold bg-sumedha-navy hover:bg-apple-blue text-white shadow-sm transition-all flex items-center gap-1 whitespace-nowrap" title="Open Received Inquiries Inbox">
                     <i class="fa-solid fa-inbox text-amber-300"></i>
                     <span class="hidden sm:inline">Inbox</span>
@@ -3737,7 +3736,7 @@
                 wallpaperModal.classList.remove('hidden');
             }
 
-            ['open-wallpaper-btn', 'nav-wallpaper-btn', 'dash-wallpaper-btn', 'settings-wallpaper-btn'].forEach(btnId => {
+            ['open-wallpaper-btn', 'dash-wallpaper-btn', 'settings-wallpaper-btn'].forEach(btnId => {
                 const el = document.getElementById(btnId);
                 if (el) {
                     el.addEventListener('click', () => {
