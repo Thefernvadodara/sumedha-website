@@ -1,0 +1,173 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// Database: (default) — Cloud Firestore Standard Edition (sumedha-60be2)
+//
+// Collection: website_config
+// Document ID: 'main' (public website configuration singleton)
+// Fields:
+//   - settings: map (required, <= 30 keys) - Company info, contact details, hero copy, theme
+//   - oemPartners: list (required, <= 100 items) - OEM partner display objects
+//   - customers: list (required, <= 100 items) - Featured customer company objects
+//   - customTexts: map (required, <= 500 keys) - Inline editable UI text overrides
+//   - updatedAt: number (required, int/float >= 0) - Last update epoch timestamp
+//
+// Collection: website_images
+// Document ID: {imgKey} (image slot identifier)
+// Fields:
+//   - dataUrl: string (required, 1..900000 chars) - Base64 data URL or HTTPS image URL
+//   - updatedAt: int (required, >= 0) - Last update epoch timestamp in ms
+//
+// Collection: website_inquiries
+// Document ID: {inquiryId} (auto-generated or timestamp-prefixed ID)
+// Fields (all immutable after creation except 'status'):
+//   - name: string (required, 1..120 chars, immutable) - Visitor full name
+//   - company: string (required, 0..150 chars, immutable) - Optional company name
+//   - phone: string (required, 5..30 chars, immutable) - Contact phone number
+//   - area: string (required, 1..120 chars, immutable) - Vadodara area / GIDC zone
+//   - scale: string (required, 1..80 chars, immutable) - Requirement type
+//   - services: list (required, 1..12 non-empty strings <= 80 chars each, immutable) - Requested solutions
+//   - notes: string (required, 0..1500 chars, immutable) - Optional project details
+//   - status: string (required, 'New' on create; in ['New', 'Visit Scheduled', 'Completed'] on update)
+//   - createdAt: string (required, 1..60 chars, immutable) - Formatted submission timestamp
+//   - createdAtMs: int (required, >= 0, immutable) - Epoch timestamp in ms for ordering
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Verified Admin check derived strictly from Firebase Auth JWT claims
+    function isAdmin() {
+      return isAuthenticated() &&
+        request.auth.token.email == 'hardikrangani43@gmail.com' &&
+        request.auth.token.email_verified == true;
+    }
+
+    function hasRequiredFields(data, fields) {
+      return data.keys().hasAll(fields);
+    }
+
+    function hasOnlyAllowedFields(data, fields) {
+      return data.keys().hasOnly(fields);
+    }
+
+    function isValidString(val, minLen, maxLen) {
+      return val is string &&
+        val.size() >= minLen &&
+        val.size() <= maxLen;
+    }
+
+    function isValidList(listVal, minSize, maxSize) {
+      return listVal is list &&
+        listVal.size() >= minSize &&
+        listVal.size() <= maxSize;
+    }
+
+    // Deep inspection for inquiry services list (1..12 non-empty strings, max 80 chars each)
+    function isValidServicesList(services) {
+      return isValidList(services, 1, 12) &&
+        isValidString(services[0], 1, 80) &&
+        (services.size() < 2 || isValidString(services[1], 1, 80)) &&
+        (services.size() < 3 || isValidString(services[2], 1, 80)) &&
+        (services.size() < 4 || isValidString(services[3], 1, 80)) &&
+        (services.size() < 5 || isValidString(services[4], 1, 80)) &&
+        (services.size() < 6 || isValidString(services[5], 1, 80)) &&
+        (services.size() < 7 || isValidString(services[6], 1, 80)) &&
+        (services.size() < 8 || isValidString(services[7], 1, 80)) &&
+        (services.size() < 9 || isValidString(services[8], 1, 80)) &&
+        (services.size() < 10 || isValidString(services[9], 1, 80)) &&
+        (services.size() < 11 || isValidString(services[10], 1, 80)) &&
+        (services.size() < 12 || isValidString(services[11], 1, 80));
+    }
+
+    // ===============================================================
+    // Domain Validators (Used in BOTH create and update)
+    // ===============================================================
+
+    function isValidWebsiteConfig(data) {
+      return hasOnlyAllowedFields(data, ['settings', 'oemPartners', 'customers', 'customTexts', 'updatedAt']) &&
+        hasRequiredFields(data, ['settings', 'oemPartners', 'customers', 'customTexts', 'updatedAt']) &&
+        data.settings is map && data.settings.size() <= 30 &&
+        isValidList(data.oemPartners, 0, 100) &&
+        isValidList(data.customers, 0, 100) &&
+        data.customTexts is map && data.customTexts.size() <= 500 &&
+        data.updatedAt is number && data.updatedAt >= 0;
+    }
+
+    function isValidWebsiteImage(data) {
+      return hasOnlyAllowedFields(data, ['dataUrl', 'updatedAt']) &&
+        hasRequiredFields(data, ['dataUrl', 'updatedAt']) &&
+        isValidString(data.dataUrl, 1, 900000) &&
+        data.updatedAt is int && data.updatedAt >= 0;
+    }
+
+    function isValidWebsiteInquiry(data) {
+      return hasOnlyAllowedFields(data, [
+          'name', 'company', 'phone', 'area', 'scale',
+          'services', 'notes', 'status', 'createdAt', 'createdAtMs'
+        ]) &&
+        hasRequiredFields(data, [
+          'name', 'company', 'phone', 'area', 'scale',
+          'services', 'notes', 'status', 'createdAt', 'createdAtMs'
+        ]) &&
+        isValidString(data.name, 1, 120) &&
+        isValidString(data.company, 0, 150) &&
+        isValidString(data.phone, 5, 30) &&
+        isValidString(data.area, 1, 120) &&
+        isValidString(data.scale, 1, 80) &&
+        isValidServicesList(data.services) &&
+        isValidString(data.notes, 0, 1500) &&
+        data.status in ['New', 'Visit Scheduled', 'Completed'] &&
+        isValidString(data.createdAt, 1, 60) &&
+        data.createdAtMs is int && data.createdAtMs >= 0;
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    // Public website configuration (read-only for visitors, writable by verified Admin on 'main')
+    match /website_config/{docId} {
+      allow get, list: if true;
+      allow create: if isAdmin() && docId == 'main' && isValidWebsiteConfig(request.resource.data);
+      allow update: if isAdmin() && docId == 'main' && isValidWebsiteConfig(request.resource.data);
+      allow delete: if isAdmin() && docId == 'main';
+    }
+
+    // Public website custom images (read-only for visitors, writable by verified Admin)
+    match /website_images/{imgKey} {
+      allow get, list: if true;
+      allow create: if isAdmin() && isValidWebsiteImage(request.resource.data);
+      allow update: if isAdmin() && isValidWebsiteImage(request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    // Customer inquiries (public create with strict validation; PII protected for Admin only)
+    match /website_inquiries/{inquiryId} {
+      allow get, list: if isAdmin();
+      allow create: if isValidWebsiteInquiry(request.resource.data) &&
+        request.resource.data.status == 'New';
+      allow update: if isAdmin() &&
+        isValidWebsiteInquiry(request.resource.data) &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status']);
+      allow delete: if isAdmin();
+    }
+
+    // Default deny-all fallback for any unmatched path or subcollection
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

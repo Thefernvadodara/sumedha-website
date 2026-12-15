@@ -1,0 +1,19 @@
+{
+  "firestore": {
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json"
+  },
+  "auth": {
+    "providers": {
+      "googleSignIn": {
+        "oAuthBrandDisplayName": "Sumedha Tech Infra",
+        "supportEmail": "hardikrangani43@gmail.com",
+        "authorizedRedirectUris": [
+          "https://sumedha-60be2.firebaseapp.com/__/auth/handler",
+          "https://thefernvadodara.github.io/sumedha-website/admin.html",
+          "http://localhost:5000/admin.html"
+        ]
+      }
+    }
+  }
+}
