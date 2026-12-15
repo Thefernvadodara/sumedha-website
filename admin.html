@@ -55,11 +55,21 @@
         html, body {
             background-color: #dce7f7;
             color: #0f172a;
-            overflow-x: hidden;
+            overflow-x: clip;
             max-width: 100%;
             -webkit-font-smoothing: antialiased;
         }
         button, a { touch-action: manipulation; }
+
+        .smart-header {
+            transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+            will-change: transform, opacity;
+        }
+        .smart-header.header-hidden {
+            transform: translate3d(0, calc(-100% - 20px), 0);
+            opacity: 0;
+            pointer-events: none;
+        }
 
         /* Vibrant Vadodara Royal Sayaji Gold + Deep Sapphire + Sky Cyan Liquid Mesh Backdrop */
         .vadodara-liquid-bg {
@@ -155,20 +165,31 @@
         }
 
         body.edit-mode-active [data-editable-id] {
-            outline: 1.5px dashed rgba(0, 122, 255, 0.55);
-            outline-offset: 3px;
-            border-radius: 8px;
+            outline: 1.5px dashed rgba(0, 122, 255, 0.34);
+            outline-offset: 2px;
+            border-radius: 6px;
             cursor: text;
-            transition: background-color 0.2s ease, outline-color 0.2s ease;
+            transition: background-color 0.2s ease, outline-color 0.2s ease, box-shadow 0.2s ease;
         }
         body.edit-mode-active [data-editable-id]:hover {
-            background-color: rgba(255, 255, 255, 0.55);
+            background-color: rgba(255, 255, 255, 0.48);
             outline-color: #d97706;
         }
         body.edit-mode-active [data-editable-id]:focus {
-            background-color: rgba(255, 255, 255, 0.88);
+            background-color: rgba(255, 255, 255, 0.94);
+            color: #0f172a;
             outline: 2px solid #007AFF;
             box-shadow: 0 4px 16px rgba(0, 122, 255, 0.16);
+        }
+        body.edit-mode-active .text-white [data-editable-id]:hover,
+        body.edit-mode-active [data-editable-id].text-white:hover {
+            background-color: rgba(15, 23, 42, 0.72);
+            color: #ffffff;
+        }
+        body.edit-mode-active .text-white [data-editable-id]:focus,
+        body.edit-mode-active [data-editable-id].text-white:focus {
+            background-color: rgba(15, 23, 42, 0.92);
+            color: #ffffff;
         }
 
         .no-scrollbar::-webkit-scrollbar { display: none; }
@@ -207,11 +228,15 @@
         </div>
     </div>
 
-    <!-- Vibrant Vadodara Liquid Mesh Background -->
-    <div class="vadodara-liquid-bg" aria-hidden="true">
-        <div class="liquid-orb w-[460px] h-[460px] bg-blue-600/35 -top-24 -left-20"></div>
-        <div class="liquid-orb w-[420px] h-[420px] bg-amber-500/35 top-24 right-0" style="animation-delay: -6s;"></div>
-        <div class="liquid-orb w-[500px] h-[500px] bg-sky-500/30 bottom-0 left-1/3" style="animation-delay: -11s;"></div>
+    <!-- Vibrant Vadodara Liquid Mesh & Live Wallpaper Layer -->
+    <div id="site-wallpaper-layer" class="vadodara-liquid-bg" aria-hidden="true">
+        <div id="liquid-orbs-layer" class="absolute inset-0 transition-opacity duration-500">
+            <div class="liquid-orb w-[460px] h-[460px] bg-blue-600/35 -top-24 -left-20"></div>
+            <div class="liquid-orb w-[420px] h-[420px] bg-amber-500/35 top-24 right-0" style="animation-delay: -6s;"></div>
+            <div class="liquid-orb w-[500px] h-[500px] bg-sky-500/30 bottom-0 left-1/3" style="animation-delay: -11s;"></div>
+        </div>
+        <div id="wallpaper-image-layer" class="hidden absolute inset-0 bg-cover bg-center bg-no-repeat transition-all duration-500"></div>
+        <div id="wallpaper-tint-layer" class="hidden absolute inset-0 transition-all duration-500"></div>
     </div>
 
     <!-- Dynamic Island Confirmation Toast -->
@@ -228,9 +253,9 @@
     </div>
 
     <!-- ===================================================================== -->
-    <!-- FLOATING TOP NAVIGATION                                               -->
+    <!-- FLOATING TOP NAVIGATION (SMART AUTO-HIDE ON SCROLL)                   -->
     <!-- ===================================================================== -->
-    <header class="sticky top-2 sm:top-3.5 z-50 px-2.5 sm:px-6">
+    <header id="site-header" class="smart-header fixed top-2 sm:top-3.5 inset-x-0 z-50 px-2.5 sm:px-6">
         <nav class="max-w-[1440px] mx-auto ios-glass-strong rounded-full px-2.5 sm:px-4 xl:px-5 py-1.5 sm:py-2 flex items-center justify-between gap-2 min-w-0">
             <!-- Left: Uncropped SUMEDHA TECH INFRA Logo & Brand Title -->
             <button type="button" data-route="dashboard" class="route-link flex items-center gap-1.5 sm:gap-2.5 pl-0.5 text-left shrink-0 group min-w-0">
@@ -239,11 +264,11 @@
                         data-img-key="brandLogo"
                         src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 72'%3E%3Crect width='220' height='72' rx='14' fill='%23ffffff'/%3E%3Crect x='8' y='12' width='48' height='48' rx='12' fill='%230A2463'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-size='28' fill='%23FBBF24'%3ES%3C/text%3E%3Ctext x='66' y='35' font-family='Arial,sans-serif' font-weight='900' font-size='21' fill='%230A2463' letter-spacing='0.6'%3ESUMEDHA%3C/text%3E%3Ctext x='66' y='52' font-family='Arial,sans-serif' font-weight='800' font-size='10.5' fill='%23C81D25' letter-spacing='1.2'%3ETECH INFRA%3C/text%3E%3C/svg%3E"
                         alt="Sumedha Tech Infra Official Logo"
-                        class="h-6 sm:h-9 w-auto max-w-[68px] sm:max-w-[125px] object-contain"
+                        class="h-6 sm:h-9 w-auto max-w-[68px] sm:max-w-[115px] object-contain"
                     >
                 </div>
-                <div class="block lg:hidden xl:block leading-tight min-w-0">
-                    <div id="nav-brand-name" class="font-display font-extrabold text-[11px] sm:text-xs xl:text-sm 2xl:text-base tracking-tight text-sumedha-navy truncate max-w-[74px] sm:max-w-[145px] xl:max-w-[175px] 2xl:max-w-none">SUMEDHA TECH INFRA</div>
+                <div class="leading-tight min-w-0">
+                    <div id="nav-brand-name" class="font-display font-extrabold text-[11px] sm:text-xs xl:text-sm 2xl:text-base tracking-tight text-sumedha-navy truncate max-w-[74px] sm:max-w-[130px] lg:max-w-[85px] xl:max-w-[170px] 2xl:max-w-none">SUMEDHA TECH INFRA</div>
                     <div class="text-[9px] sm:text-[10px] xl:text-[11px] font-semibold text-amber-700 flex items-center gap-1 truncate">
                         <i class="fa-solid fa-shield-halved text-[9px] text-sumedha-crimson shrink-0"></i>
                         <span class="hidden sm:inline">Admin Console</span>
@@ -254,28 +279,32 @@
 
             <!-- Center: Single-Row Desktop Route Navigation (>= 1024px) -->
             <div class="hidden lg:flex items-center gap-0.5 xl:gap-1 bg-white/45 p-1 rounded-full border border-white/80 whitespace-nowrap">
-                <button type="button" data-route="dashboard" class="admin-only nav-pill route-link px-2.5 xl:px-3 2xl:px-4 py-1.5 2xl:py-2 rounded-full text-[11px] xl:text-xs 2xl:text-sm font-bold bg-apple-blue text-white shadow-sm transition-all">
+                <button type="button" data-route="dashboard" class="admin-only nav-pill route-link px-2 xl:px-3 2xl:px-4 py-1.5 2xl:py-2 rounded-full text-[11px] xl:text-xs 2xl:text-sm font-bold bg-apple-blue text-white shadow-sm transition-all">
                     <i class="fa-solid fa-gauge-high mr-1"></i>Dashboard
                 </button>
-                <button type="button" data-route="home" class="nav-pill route-link px-2.5 xl:px-3 2xl:px-4 py-1.5 2xl:py-2 rounded-full text-[11px] xl:text-xs 2xl:text-sm font-semibold text-slate-800 hover:bg-white/80 transition-all">
+                <button type="button" data-route="home" class="nav-pill route-link px-2 xl:px-3 2xl:px-4 py-1.5 2xl:py-2 rounded-full text-[11px] xl:text-xs 2xl:text-sm font-semibold text-slate-800 hover:bg-white/80 transition-all">
                     Home
                 </button>
-                <button type="button" data-route="services" class="nav-pill route-link px-2.5 xl:px-3 2xl:px-4 py-1.5 2xl:py-2 rounded-full text-[11px] xl:text-xs 2xl:text-sm font-semibold text-slate-800 hover:bg-white/80 transition-all">
+                <button type="button" data-route="services" class="nav-pill route-link px-2 xl:px-3 2xl:px-4 py-1.5 2xl:py-2 rounded-full text-[11px] xl:text-xs 2xl:text-sm font-semibold text-slate-800 hover:bg-white/80 transition-all">
                     Services
                 </button>
-                <button type="button" data-route="projects" class="nav-pill route-link px-2.5 xl:px-3 2xl:px-4 py-1.5 2xl:py-2 rounded-full text-[11px] xl:text-xs 2xl:text-sm font-semibold text-slate-800 hover:bg-white/80 transition-all">
+                <button type="button" data-route="projects" class="nav-pill route-link px-2 xl:px-3 2xl:px-4 py-1.5 2xl:py-2 rounded-full text-[11px] xl:text-xs 2xl:text-sm font-semibold text-slate-800 hover:bg-white/80 transition-all">
                     Projects
                 </button>
-                <button type="button" data-route="about" class="nav-pill route-link px-2.5 xl:px-3 2xl:px-4 py-1.5 2xl:py-2 rounded-full text-[11px] xl:text-xs 2xl:text-sm font-semibold text-slate-800 hover:bg-white/80 transition-all">
+                <button type="button" data-route="about" class="nav-pill route-link px-2 xl:px-3 2xl:px-4 py-1.5 2xl:py-2 rounded-full text-[11px] xl:text-xs 2xl:text-sm font-semibold text-slate-800 hover:bg-white/80 transition-all">
                     About &amp; Lab
                 </button>
-                <button type="button" data-route="inquiry" class="nav-pill route-link px-2.5 xl:px-3 2xl:px-4 py-1.5 2xl:py-2 rounded-full text-[11px] xl:text-xs 2xl:text-sm font-semibold text-slate-800 hover:bg-white/80 transition-all">
+                <button type="button" data-route="inquiry" class="nav-pill route-link px-2 xl:px-3 2xl:px-4 py-1.5 2xl:py-2 rounded-full text-[11px] xl:text-xs 2xl:text-sm font-semibold text-slate-800 hover:bg-white/80 transition-all">
                     For Inquiry
                 </button>
             </div>
 
             <!-- Right: Compact Primary Actions (Overflow-safe across all widths) -->
             <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
+                <button type="button" id="nav-wallpaper-btn" class="admin-only w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-indigo-600/15 hover:bg-indigo-600 hover:text-white text-indigo-700 border border-indigo-200/80 text-xs flex items-center justify-center shadow-sm transition-all" title="Change Website Wallpaper">
+                    <i class="fa-solid fa-image"></i>
+                </button>
+
                 <button type="button" id="jump-inquiries-btn" class="admin-only px-2 sm:px-2.5 py-1.5 rounded-full text-xs font-extrabold bg-sumedha-navy hover:bg-apple-blue text-white shadow-sm transition-all flex items-center gap-1 whitespace-nowrap" title="Open Received Inquiries Inbox">
                     <i class="fa-solid fa-inbox text-amber-300"></i>
                     <span class="hidden sm:inline">Inbox</span>
@@ -295,20 +324,23 @@
         </nav>
     </header>
 
-    <!-- Admin Command & Edit Bar (Wraps cleanly on mobile, tablet & desktop) -->
-    <div id="edit-mode-ribbon" class="admin-only max-w-[1440px] mx-auto px-2.5 sm:px-6 mt-2.5">
+    <!-- Admin Command & Edit Bar (Sits cleanly below fixed header at top of page) -->
+    <div id="edit-mode-ribbon" class="admin-only max-w-[1440px] mx-auto px-2.5 sm:px-6 pt-[70px] sm:pt-24">
         <div class="bg-slate-900/92 backdrop-blur-xl text-white rounded-2xl px-3.5 sm:px-4 py-2.5 border border-amber-400/50 shadow-lg flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 text-xs">
             <div class="flex flex-wrap items-center gap-2 min-w-0">
-                <span class="px-2 py-0.5 rounded-full bg-amber-500 text-slate-950 font-extrabold text-[10px] uppercase tracking-wider shrink-0">Admin Full Edit Mode</span>
+                <span id="ribbon-mode-badge" class="px-2.5 py-0.5 rounded-full bg-amber-500 text-slate-950 font-extrabold text-[10px] uppercase tracking-wider shrink-0">Edit Mode Active</span>
                 <span id="cloud-sync-badge" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-extrabold shrink-0">
                     <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
                     <span>Cloud Live Sync</span>
                 </span>
-                <span class="text-slate-200 leading-relaxed inline-edit-only">Tap <strong class="text-amber-300">ANY text</strong> to edit, <strong class="text-white">"Change Photo"</strong> on images, or <strong class="text-amber-300">+ Add / ×</strong> companies.</span>
+                <span class="text-slate-200 leading-relaxed inline-edit-only">Tap <strong class="text-amber-300">any text</strong> to edit, <strong class="text-white">"Change Photo"</strong> on images, or customize <strong class="text-indigo-300">Wallpaper</strong>.</span>
             </div>
             <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 shrink-0">
+                <button type="button" id="open-wallpaper-btn" class="px-3 py-1.5 rounded-full bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-[11px] transition-all inline-flex items-center gap-1 shadow">
+                    <i class="fa-solid fa-image"></i><span>Wallpaper</span>
+                </button>
                 <button type="button" id="publish-public-btn" class="px-3 py-1.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[11px] transition-all inline-flex items-center gap-1">
-                    <i class="fa-solid fa-cloud-arrow-down"></i><span>Download Public index.html</span>
+                    <i class="fa-solid fa-cloud-arrow-down"></i><span>Download index.html</span>
                 </button>
                 <button type="button" id="ribbon-publish-btn" class="hidden"></button>
                 <button type="button" id="open-settings-btn" class="px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-white font-bold text-[11px] border border-white/20 transition-all inline-flex items-center gap-1">
@@ -330,7 +362,7 @@
     <!-- ===================================================================== -->
     <!-- MAIN CONTENT CONTAINER (DASHBOARD + 5 SITE PAGES)                     -->
     <!-- ===================================================================== -->
-    <main id="universal-editable-root" class="max-w-[1440px] mx-auto px-3 sm:px-6 pt-4 sm:pt-6">
+    <main id="universal-editable-root" class="max-w-[1440px] mx-auto px-3 sm:px-6 pt-3 sm:pt-5">
 
         <!-- ================================================================= -->
         <!-- PAGE 0: ADMIN DASHBOARD (ADMIN ONLY — STRIPPED ON PUBLIC EXPORT)  -->
@@ -461,6 +493,20 @@
                         </form>
                     </div>
 
+                    <div class="ios-glass rounded-3xl sm:rounded-[2rem] p-4 sm:p-6 space-y-3 border border-indigo-400/35">
+                        <div class="flex items-center justify-between gap-2">
+                            <div>
+                                <span class="text-[10px] font-extrabold uppercase tracking-wider text-indigo-700">Live Appearance</span>
+                                <h3 class="font-display font-extrabold text-base text-slate-950">Website Wallpaper</h3>
+                            </div>
+                            <span id="dash-wallpaper-badge" class="px-2.5 py-1 rounded-full bg-indigo-500/15 text-indigo-800 text-[10px] font-extrabold">Default Liquid</span>
+                        </div>
+                        <p class="text-xs text-slate-700">Set a custom wallpaper photo or choose a curated gradient backdrop synced live to your website.</p>
+                        <button type="button" id="dash-wallpaper-btn" class="w-full py-2.5 px-4 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-md transition-all inline-flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-image"></i><span>Change Wallpaper / Backdrop</span>
+                        </button>
+                    </div>
+
                     <div class="ios-glass rounded-3xl sm:rounded-[2rem] p-4 sm:p-6 space-y-3">
                         <h3 class="font-display font-extrabold text-base text-slate-950">Jump to Inline Page Editor</h3>
                         <div class="grid grid-cols-2 gap-2">
@@ -504,7 +550,7 @@
 
                         <!-- Large Dedicated Uncropped SUMEDHA Logo Showcase Card -->
                         <div class="ios-glass-tile rounded-2xl sm:rounded-[1.75rem] p-3 sm:p-5 flex flex-row items-center gap-3 sm:gap-4">
-                            <div class="relative group shrink-0">
+                            <div class="flex flex-col items-center gap-1.5 shrink-0">
                                 <div class="logo-badge rounded-xl sm:rounded-2xl p-1.5 sm:p-2.5 flex items-center justify-center">
                                     <img
                                         data-img-key="brandLogo"
@@ -513,8 +559,8 @@
                                         class="h-12 sm:h-20 w-auto max-w-[110px] sm:max-w-[240px] object-contain"
                                     >
                                 </div>
-                                <!-- Direct On-Page Change Logo Button -->
-                                <button type="button" data-edit-img="brandLogo" data-edit-label="Company Brand Logo (Header, Hero & Footer)" data-is-logo="1" class="inline-edit-only absolute -bottom-2.5 left-1/2 -translate-x-1/2 px-2.5 py-1 rounded-full bg-apple-blue hover:bg-apple-blueHover text-white text-[10px] font-extrabold shadow-lg whitespace-nowrap">
+                                <!-- Direct On-Page Change Logo Button (cleanly below badge, never overlaps logo) -->
+                                <button type="button" data-edit-img="brandLogo" data-edit-label="Company Brand Logo (Header, Hero & Footer)" data-is-logo="1" class="inline-edit-only px-2.5 py-1 rounded-full bg-apple-blue hover:bg-apple-blueHover text-white text-[10px] font-extrabold shadow-md whitespace-nowrap">
                                     <i class="fa-solid fa-camera mr-1"></i>Change Logo
                                 </button>
                             </div>
@@ -1568,9 +1614,14 @@
                     </button>
                 </div>
 
-                <!-- Theme Tint Selector -->
-                <div>
-                    <label class="block text-xs font-extrabold uppercase tracking-wider text-slate-800 mb-2">Apple iOS Liquid Glass Backdrop Theme</label>
+                <!-- Theme Tint & Wallpaper Selector -->
+                <div class="space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <label class="block text-xs font-extrabold uppercase tracking-wider text-slate-800">Apple iOS Liquid Glass Backdrop Theme</label>
+                        <button type="button" id="settings-wallpaper-btn" class="px-3.5 py-1.5 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm inline-flex items-center gap-1.5">
+                            <i class="fa-solid fa-image"></i><span>Customize Wallpaper</span>
+                        </button>
+                    </div>
                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                         <button type="button" data-theme="royal-gold" class="theme-opt-btn py-2.5 px-3 rounded-xl bg-white/90 border-2 border-apple-blue text-xs font-bold text-slate-900">Vadodara Royal Gold</button>
                         <button type="button" data-theme="ocean-cyan" class="theme-opt-btn py-2.5 px-3 rounded-xl bg-white/75 border border-white text-xs font-bold text-slate-800">iOS Ocean Cyan</button>
@@ -1632,6 +1683,111 @@
     </div>
 
     <!-- ===================================================================== -->
+    <!-- ADMIN ONLY: LIVE WALLPAPER CUSTOMIZER MODAL                           -->
+    <!-- ===================================================================== -->
+    <div id="wallpaper-modal" class="admin-only hidden fixed inset-0 z-[105] bg-slate-950/65 backdrop-blur-md flex items-center justify-center p-3 sm:p-6">
+        <div class="ios-glass-strong rounded-[2.25rem] max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
+            <div class="px-5 sm:px-7 py-4 border-b border-white/70 flex items-center justify-between bg-white/40">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-2xl bg-indigo-600 text-white flex items-center justify-center shadow">
+                        <i class="fa-solid fa-image"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-display font-extrabold text-base sm:text-lg text-slate-950">Website Wallpaper &amp; Backdrop</h2>
+                        <p class="text-[11px] sm:text-xs text-slate-600">Upload a custom background photo or pick a preset wallpaper synced live to your site.</p>
+                    </div>
+                </div>
+                <button type="button" id="close-wallpaper-modal" class="w-9 h-9 rounded-full bg-white/85 hover:bg-white text-slate-800 flex items-center justify-center shadow-sm">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="p-5 sm:p-7 overflow-y-auto space-y-5">
+                <!-- Live Wallpaper Mini Preview -->
+                <div id="wallpaper-modal-preview" class="relative h-36 sm:h-44 rounded-2xl overflow-hidden border-2 border-white shadow-inner bg-slate-900 flex items-center justify-center">
+                    <div id="wallpaper-preview-bg" class="absolute inset-0 bg-cover bg-center transition-all duration-300"></div>
+                    <div class="relative z-10 ios-glass-strong rounded-2xl px-4 py-2.5 text-center shadow-lg max-w-[85%]">
+                        <div class="font-display font-extrabold text-xs sm:text-sm text-sumedha-navy">SUMEDHA TECH INFRA</div>
+                        <div class="text-[10px] sm:text-xs text-slate-700 font-semibold">Live Glass Card Readability Preview</div>
+                    </div>
+                </div>
+
+                <!-- 6 Preset Wallpapers -->
+                <div>
+                    <label class="block text-xs font-extrabold uppercase tracking-wider text-slate-800 mb-2">Curated Studio Wallpapers</label>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                        <button type="button" data-wallpaper-preset="default" class="wallpaper-preset-btn py-2.5 px-3 rounded-xl bg-white/90 border-2 border-apple-blue text-xs font-bold text-slate-900 flex items-center gap-2">
+                            <span class="w-4 h-4 rounded-full bg-gradient-to-br from-blue-500 via-amber-400 to-sky-400 shrink-0 border border-white"></span>
+                            <span class="truncate">Liquid Default</span>
+                        </button>
+                        <button type="button" data-wallpaper-preset="royal-blue" class="wallpaper-preset-btn py-2.5 px-3 rounded-xl bg-white/75 border border-white text-xs font-bold text-slate-800 flex items-center gap-2">
+                            <span class="w-4 h-4 rounded-full bg-gradient-to-br from-blue-900 to-sky-500 shrink-0 border border-white"></span>
+                            <span class="truncate">Royal Tech</span>
+                        </button>
+                        <button type="button" data-wallpaper-preset="sunset-gold" class="wallpaper-preset-btn py-2.5 px-3 rounded-xl bg-white/75 border border-white text-xs font-bold text-slate-800 flex items-center gap-2">
+                            <span class="w-4 h-4 rounded-full bg-gradient-to-br from-slate-800 via-orange-700 to-amber-400 shrink-0 border border-white"></span>
+                            <span class="truncate">Sunset Gold</span>
+                        </button>
+                        <button type="button" data-wallpaper-preset="dark-slate" class="wallpaper-preset-btn py-2.5 px-3 rounded-xl bg-white/75 border border-white text-xs font-bold text-slate-800 flex items-center gap-2">
+                            <span class="w-4 h-4 rounded-full bg-gradient-to-br from-slate-950 via-blue-950 to-teal-900 shrink-0 border border-white"></span>
+                            <span class="truncate">Midnight Pro</span>
+                        </button>
+                        <button type="button" data-wallpaper-preset="emerald-aurora" class="wallpaper-preset-btn py-2.5 px-3 rounded-xl bg-white/75 border border-white text-xs font-bold text-slate-800 flex items-center gap-2">
+                            <span class="w-4 h-4 rounded-full bg-gradient-to-br from-emerald-800 to-sky-700 shrink-0 border border-white"></span>
+                            <span class="truncate">Emerald Aurora</span>
+                        </button>
+                        <button type="button" data-wallpaper-preset="minimal-pearl" class="wallpaper-preset-btn py-2.5 px-3 rounded-xl bg-white/75 border border-white text-xs font-bold text-slate-800 flex items-center gap-2">
+                            <span class="w-4 h-4 rounded-full bg-gradient-to-br from-indigo-100 via-slate-50 to-sky-100 shrink-0 border border-slate-300"></span>
+                            <span class="truncate">Minimal Pearl</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Custom Photo Upload & Image URL -->
+                <div class="ios-glass-tile rounded-2xl p-4 space-y-3">
+                    <div class="text-xs font-extrabold uppercase tracking-wider text-indigo-800">Custom Image Wallpaper</div>
+                    <label class="w-full cursor-pointer py-3 px-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-extrabold text-center shadow-md flex items-center justify-center gap-2 transition-all">
+                        <i class="fa-solid fa-cloud-arrow-up text-base"></i>
+                        <span>Upload Wallpaper from Computer / Mobile</span>
+                        <input type="file" id="wallpaper-file-input" accept="image/*" class="hidden">
+                    </label>
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-1.5">
+                        <input type="url" id="wallpaper-url-input" placeholder="Or paste https:// wallpaper image URL..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-white/95 border border-white text-xs font-medium text-slate-900">
+                        <button type="button" id="wallpaper-url-apply" class="py-2.5 px-4 rounded-xl bg-sumedha-navy hover:bg-apple-blue text-white text-xs font-bold shrink-0">Apply URL</button>
+                    </div>
+                </div>
+
+                <!-- Custom Image Sliders -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 ios-glass-tile rounded-2xl p-4">
+                    <div>
+                        <div class="flex items-center justify-between text-xs font-bold text-slate-800 mb-1.5">
+                            <span>Wallpaper Visibility / Opacity</span>
+                            <span id="wallpaper-opacity-val" class="text-apple-blue font-extrabold">92%</span>
+                        </div>
+                        <input type="range" id="wallpaper-opacity-range" min="25" max="100" value="92" class="w-full accent-apple-blue cursor-pointer">
+                    </div>
+                    <div>
+                        <div class="flex items-center justify-between text-xs font-bold text-slate-800 mb-1.5">
+                            <span>Background Blur Effect</span>
+                            <span id="wallpaper-blur-val" class="text-indigo-700 font-extrabold">0px</span>
+                        </div>
+                        <input type="range" id="wallpaper-blur-range" min="0" max="16" value="0" class="w-full accent-indigo-600 cursor-pointer">
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                    <button type="button" id="wallpaper-reset-btn" class="px-4 py-2.5 rounded-full bg-sumedha-crimson/15 hover:bg-sumedha-crimson/25 text-sumedha-crimson text-xs font-bold transition-all">
+                        <i class="fa-solid fa-rotate-left mr-1.5"></i>Reset Default Wallpaper
+                    </button>
+                    <button type="button" id="wallpaper-save-btn" class="px-6 py-2.5 rounded-full bg-apple-blue hover:bg-apple-blueHover text-white text-xs font-extrabold shadow-md transition-all">
+                        <i class="fa-solid fa-cloud-arrow-up mr-1.5"></i>Save &amp; Sync Live
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
     <!-- CORE PUBLIC APPLICATION LOGIC (SHARED WITH EXPORTED index.html)       -->
     <!-- ===================================================================== -->
     <script id="public-core-script">
@@ -1650,7 +1806,19 @@
                 address: '304, Shivalik Tech Hub, Near Alkapuri Circle, R.C. Dutt Road, Vadodara – 390007, Gujarat',
                 heroTitle: 'Enterprise IT Infrastructure, Surveillance & Power Solutions Across Vadodara',
                 heroSubtitle: 'From Alkapuri corporate offices to Makarpura, Savli & Waghodia GIDC plants — our engineers visit your site in Vadodara to deploy, configure & repair CCTV, Workstations, Laptops, Servers, Softwares & Online UPS.',
-                theme: 'royal-gold'
+                theme: 'royal-gold',
+                wallpaperPreset: 'default',
+                wallpaperOpacity: '92',
+                wallpaperBlur: '0'
+            };
+
+            const WALLPAPER_PRESETS = {
+                'default': { bg: '', tint: '', showOrbs: true },
+                'royal-blue': { bg: 'linear-gradient(135deg, #0a2463 0%, #1d4ed8 50%, #0ea5e9 100%)', tint: 'rgba(255,255,255,0.08)', showOrbs: false },
+                'sunset-gold': { bg: 'linear-gradient(135deg, #1e293b 0%, #7c2d12 45%, #f59e0b 100%)', tint: 'rgba(255,255,255,0.06)', showOrbs: false },
+                'dark-slate': { bg: 'radial-gradient(circle at 20% 20%, #1e3a8a 0%, transparent 50%), radial-gradient(circle at 80% 75%, #0f766e 0%, transparent 48%), linear-gradient(145deg, #090d16 0%, #111827 55%, #1e293b 100%)', tint: 'rgba(2,6,23,0.12)', showOrbs: false },
+                'emerald-aurora': { bg: 'radial-gradient(circle at 18% 20%, rgba(16,185,129,0.55) 0%, transparent 50%), radial-gradient(circle at 85% 80%, rgba(14,165,233,0.55) 0%, transparent 50%), linear-gradient(135deg, #064e3b 0%, #0f172a 100%)', tint: 'rgba(255,255,255,0.06)', showOrbs: false },
+                'minimal-pearl': { bg: 'linear-gradient(135deg, #eef2ff 0%, #f8fafc 50%, #e0f2fe 100%)', tint: 'rgba(255,255,255,0.15)', showOrbs: false }
             };
 
             const THEME_PALETTES = {
@@ -2002,8 +2170,50 @@
                         img.setAttribute('src', src);
                     }
                 });
+                applyWallpaperToDOM();
                 if (window.__SumedhaAdminHooks?.onImagesApplied) {
                     window.__SumedhaAdminHooks.onImagesApplied();
+                }
+            }
+
+            function applyWallpaperToDOM() {
+                const layer = document.getElementById('site-wallpaper-layer');
+                const orbsLayer = document.getElementById('liquid-orbs-layer');
+                const imgLayer = document.getElementById('wallpaper-image-layer');
+                const tintLayer = document.getElementById('wallpaper-tint-layer');
+                if (!layer || !orbsLayer || !imgLayer || !tintLayer) return;
+
+                const s = appState.settings || {};
+                const customWallpaper = appState.customImages?.wallpaperBg || '';
+                const preset = s.wallpaperPreset || (customWallpaper ? 'custom' : 'default');
+                const opacityVal = Math.min(100, Math.max(20, Number(s.wallpaperOpacity ?? 92))) / 100;
+                const blurPx = Math.min(20, Math.max(0, Number(s.wallpaperBlur ?? 0)));
+
+                if (preset === 'custom' && customWallpaper) {
+                    orbsLayer.classList.add('hidden');
+                    layer.style.background = '#0f172a';
+                    imgLayer.classList.remove('hidden');
+                    imgLayer.style.backgroundImage = `url("${customWallpaper.replace(/"/g, '\\"')}")`;
+                    imgLayer.style.opacity = String(opacityVal);
+                    imgLayer.style.filter = blurPx > 0 ? `blur(${blurPx}px)` : 'none';
+                    imgLayer.style.transform = blurPx > 0 ? 'scale(1.05)' : 'scale(1)';
+                    tintLayer.classList.remove('hidden');
+                    tintLayer.style.background = 'linear-gradient(180deg, rgba(220,231,247,0.18) 0%, rgba(15,23,42,0.18) 100%)';
+                    return;
+                }
+
+                imgLayer.classList.add('hidden');
+                imgLayer.style.backgroundImage = '';
+                const p = WALLPAPER_PRESETS[preset] || WALLPAPER_PRESETS['default'];
+                if (p.bg) {
+                    orbsLayer.classList.add('hidden');
+                    layer.style.background = p.bg;
+                    tintLayer.classList.remove('hidden');
+                    tintLayer.style.background = p.tint || 'transparent';
+                } else {
+                    orbsLayer.classList.remove('hidden');
+                    layer.style.background = '';
+                    tintLayer.classList.add('hidden');
                 }
             }
 
@@ -2043,6 +2253,32 @@
                 document.documentElement.style.setProperty('--orb-2', pal.orb2);
                 document.documentElement.style.setProperty('--orb-3', pal.orb3);
                 document.documentElement.style.setProperty('--orb-4', pal.orb4);
+                applyWallpaperToDOM();
+            }
+
+            function initSmartHeader() {
+                const header = document.getElementById('site-header');
+                if (!header) return;
+                let lastScrollY = Math.max(0, window.scrollY || window.pageYOffset || 0);
+                let ticking = false;
+
+                window.addEventListener('scroll', () => {
+                    if (ticking) return;
+                    ticking = true;
+                    window.requestAnimationFrame(() => {
+                        const currentY = Math.max(0, window.scrollY || window.pageYOffset || 0);
+                        const delta = currentY - lastScrollY;
+                        if (currentY <= 40) {
+                            header.classList.remove('header-hidden');
+                        } else if (delta > 6 && currentY > 85) {
+                            header.classList.add('header-hidden');
+                        } else if (delta < -4) {
+                            header.classList.remove('header-hidden');
+                        }
+                        lastScrollY = currentY;
+                        ticking = false;
+                    });
+                }, { passive: true });
             }
 
             function navigateToPage(route, preselectService = null) {
@@ -2053,8 +2289,8 @@
                 document.querySelectorAll('.nav-pill').forEach(pill => {
                     const isMatch = pill.getAttribute('data-route') === route;
                     pill.className = isMatch
-                        ? `${pill.classList.contains('admin-only') ? 'admin-only ' : ''}nav-pill route-link px-2.5 xl:px-3 2xl:px-4 py-1.5 2xl:py-2 rounded-full text-[11px] xl:text-xs 2xl:text-sm font-bold bg-apple-blue text-white shadow-sm transition-all`
-                        : `${pill.classList.contains('admin-only') ? 'admin-only ' : ''}nav-pill route-link px-2.5 xl:px-3 2xl:px-4 py-1.5 2xl:py-2 rounded-full text-[11px] xl:text-xs 2xl:text-sm font-semibold text-slate-800 hover:bg-white/80 transition-all`;
+                        ? `${pill.classList.contains('admin-only') ? 'admin-only ' : ''}nav-pill route-link px-2 xl:px-3 2xl:px-4 py-1.5 2xl:py-2 rounded-full text-[11px] xl:text-xs 2xl:text-sm font-bold bg-apple-blue text-white shadow-sm transition-all`
+                        : `${pill.classList.contains('admin-only') ? 'admin-only ' : ''}nav-pill route-link px-2 xl:px-3 2xl:px-4 py-1.5 2xl:py-2 rounded-full text-[11px] xl:text-xs 2xl:text-sm font-semibold text-slate-800 hover:bg-white/80 transition-all`;
                 });
 
                 document.querySelectorAll('.mobile-tab').forEach(tab => {
@@ -2079,6 +2315,8 @@
                     });
                 }
 
+                const hdr = document.getElementById('site-header');
+                if (hdr) hdr.classList.remove('header-hidden');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
             }
 
@@ -2397,6 +2635,7 @@
             window.__SumedhaCore = {
                 STORAGE_KEY,
                 DEFAULT_SETTINGS,
+                WALLPAPER_PRESETS,
                 DEFAULT_OEM_PARTNERS,
                 DEFAULT_CUSTOMERS,
                 DEFAULT_IMAGES,
@@ -2407,6 +2646,7 @@
                 showDynamicIslandToast,
                 getImageSrc,
                 applyImagesToDOM,
+                applyWallpaperToDOM,
                 applySettingsToDOM,
                 navigateToPage,
                 renderServiceSelectors,
@@ -2417,6 +2657,7 @@
             };
 
             document.addEventListener('DOMContentLoaded', () => {
+                initSmartHeader();
                 applySettingsToDOM();
                 renderServiceSelectors();
                 renderServiceDetail(activeServiceIndex);
@@ -2480,7 +2721,8 @@
                 const candidates = root.querySelectorAll('h1, h2, h3, h4, p, li, td, span, div');
                 let seq = 0;
                 candidates.forEach(el => {
-                    if (el.closest('.inline-edit-only') || el.closest('.admin-only') || el.closest('button') || el.closest('a') || el.closest('form')) return;
+                    if (el.closest('.inline-edit-only') || el.closest('.admin-only') || el.closest('button') || el.closest('a') || el.closest('form') || el.closest('svg')) return;
+                    if (el.tagName === 'SPAN' && el.querySelector('i') && el.classList.contains('rounded-full')) return;
                     const hasBlockChild = Array.from(el.children).some(ch =>
                         ['DIV', 'P', 'H1', 'H2', 'H3', 'H4', 'UL', 'OL', 'LI', 'TABLE', 'TBODY', 'TR', 'TD', 'IMG', 'SVG', 'BUTTON', 'A', 'INPUT', 'TEXTAREA', 'SELECT'].includes(ch.tagName)
                     );
@@ -2513,14 +2755,23 @@
                 document.body.classList.toggle('edit-mode-active', editModeEnabled);
                 const btn = document.getElementById('toggle-edit-mode-btn');
                 const label = document.getElementById('edit-mode-label');
+                const ribbonBadge = document.getElementById('ribbon-mode-badge');
                 if (editModeEnabled) {
                     btn.classList.remove('bg-slate-800', 'hover:bg-slate-900');
                     btn.classList.add('bg-amber-500', 'hover:bg-amber-600');
                     label.textContent = 'Edit: ON';
+                    if (ribbonBadge) {
+                        ribbonBadge.textContent = 'Edit Mode Active';
+                        ribbonBadge.className = 'px-2.5 py-0.5 rounded-full bg-amber-500 text-slate-950 font-extrabold text-[10px] uppercase tracking-wider shrink-0';
+                    }
                 } else {
                     btn.classList.remove('bg-amber-500', 'hover:bg-amber-600');
                     btn.classList.add('bg-slate-800', 'hover:bg-slate-900');
                     label.textContent = 'Preview';
+                    if (ribbonBadge) {
+                        ribbonBadge.textContent = 'Client Preview';
+                        ribbonBadge.className = 'px-2.5 py-0.5 rounded-full bg-slate-700 text-white font-extrabold text-[10px] uppercase tracking-wider shrink-0';
+                    }
                 }
 
                 document.querySelectorAll('[data-editable-id]').forEach(el => {
@@ -2624,6 +2875,20 @@
                 setVal('dash-email', s.email);
                 setVal('dash-address', s.address);
                 setVal('dash-hero-title', s.heroTitle);
+
+                const wpBadge = document.getElementById('dash-wallpaper-badge');
+                if (wpBadge) {
+                    const labels = {
+                        'default': 'Default Liquid',
+                        'royal-blue': 'Royal Tech',
+                        'sunset-gold': 'Sunset Gold',
+                        'dark-slate': 'Midnight Pro',
+                        'emerald-aurora': 'Emerald Aurora',
+                        'minimal-pearl': 'Minimal Pearl',
+                        'custom': 'Custom Photo'
+                    };
+                    wpBadge.textContent = labels[s.wallpaperPreset || 'default'] || 'Custom';
+                }
             }
 
             function renderSavedInquiries() {
@@ -2761,6 +3026,11 @@
 
                 const body = clone.querySelector('body');
                 if (body) body.classList.remove('edit-mode-active');
+
+                const exportedMain = clone.querySelector('#universal-editable-root');
+                if (exportedMain) {
+                    exportedMain.className = 'max-w-[1440px] mx-auto px-3 sm:px-6 pt-[72px] sm:pt-24';
+                }
 
                 const head = clone.querySelector('head');
                 if (head) {
@@ -3410,6 +3680,195 @@
                 settingsModal.classList.add('hidden');
                 showDynamicIslandToast('All settings, texts, photos, OEM & Customer companies reset to default.', 'Reset Complete');
             });
+
+            // Live Wallpaper Customizer Logic
+            const wallpaperModal = document.getElementById('wallpaper-modal');
+            const wallpaperPreviewBg = document.getElementById('wallpaper-preview-bg');
+            const wallpaperOpacityRange = document.getElementById('wallpaper-opacity-range');
+            const wallpaperOpacityVal = document.getElementById('wallpaper-opacity-val');
+            const wallpaperBlurRange = document.getElementById('wallpaper-blur-range');
+            const wallpaperBlurVal = document.getElementById('wallpaper-blur-val');
+            const wallpaperUrlInput = document.getElementById('wallpaper-url-input');
+            const wallpaperFileInput = document.getElementById('wallpaper-file-input');
+
+            function syncWallpaperModalUI() {
+                const { appState, WALLPAPER_PRESETS } = window.__SumedhaCore;
+                const s = appState.settings || {};
+                const customImg = appState.customImages?.wallpaperBg || '';
+                const preset = s.wallpaperPreset || (customImg ? 'custom' : 'default');
+                const op = Number(s.wallpaperOpacity ?? 92);
+                const blur = Number(s.wallpaperBlur ?? 0);
+
+                if (wallpaperOpacityRange) wallpaperOpacityRange.value = String(op);
+                if (wallpaperOpacityVal) wallpaperOpacityVal.textContent = `${op}%`;
+                if (wallpaperBlurRange) wallpaperBlurRange.value = String(blur);
+                if (wallpaperBlurVal) wallpaperBlurVal.textContent = `${blur}px`;
+                if (wallpaperUrlInput) {
+                    wallpaperUrlInput.value = customImg && !customImg.startsWith('data:') ? customImg : '';
+                }
+
+                document.querySelectorAll('.wallpaper-preset-btn').forEach(btn => {
+                    const active = btn.getAttribute('data-wallpaper-preset') === preset;
+                    btn.className = active
+                        ? 'wallpaper-preset-btn py-2.5 px-3 rounded-xl bg-white/95 border-2 border-apple-blue text-xs font-bold text-slate-900 flex items-center gap-2 shadow-sm'
+                        : 'wallpaper-preset-btn py-2.5 px-3 rounded-xl bg-white/75 border border-white text-xs font-bold text-slate-800 flex items-center gap-2';
+                });
+
+                if (wallpaperPreviewBg) {
+                    if (preset === 'custom' && customImg) {
+                        wallpaperPreviewBg.style.background = '#0f172a';
+                        wallpaperPreviewBg.style.backgroundImage = `url("${customImg.replace(/"/g, '\\"')}")`;
+                        wallpaperPreviewBg.style.backgroundSize = 'cover';
+                        wallpaperPreviewBg.style.backgroundPosition = 'center';
+                        wallpaperPreviewBg.style.opacity = String(op / 100);
+                        wallpaperPreviewBg.style.filter = blur > 0 ? `blur(${blur}px)` : 'none';
+                    } else {
+                        const p = WALLPAPER_PRESETS[preset] || WALLPAPER_PRESETS['default'];
+                        wallpaperPreviewBg.style.backgroundImage = '';
+                        wallpaperPreviewBg.style.opacity = '1';
+                        wallpaperPreviewBg.style.filter = 'none';
+                        wallpaperPreviewBg.style.background = p.bg || 'linear-gradient(135deg, #c9dbf5 0%, #e4ecf8 48%, #f2e8d9 100%)';
+                    }
+                }
+            }
+
+            function openWallpaperModal() {
+                syncWallpaperModalUI();
+                wallpaperModal.classList.remove('hidden');
+            }
+
+            ['open-wallpaper-btn', 'nav-wallpaper-btn', 'dash-wallpaper-btn', 'settings-wallpaper-btn'].forEach(btnId => {
+                const el = document.getElementById(btnId);
+                if (el) {
+                    el.addEventListener('click', () => {
+                        if (btnId === 'settings-wallpaper-btn') settingsModal.classList.add('hidden');
+                        openWallpaperModal();
+                    });
+                }
+            });
+
+            document.getElementById('close-wallpaper-modal').addEventListener('click', () => {
+                wallpaperModal.classList.add('hidden');
+            });
+
+            document.querySelectorAll('.wallpaper-preset-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const { appState, applyWallpaperToDOM } = window.__SumedhaCore;
+                    appState.settings.wallpaperPreset = btn.getAttribute('data-wallpaper-preset') || 'default';
+                    applyWallpaperToDOM();
+                    syncWallpaperModalUI();
+                });
+            });
+
+            wallpaperOpacityRange.addEventListener('input', () => {
+                const { appState, applyWallpaperToDOM } = window.__SumedhaCore;
+                appState.settings.wallpaperOpacity = String(wallpaperOpacityRange.value);
+                applyWallpaperToDOM();
+                syncWallpaperModalUI();
+            });
+
+            wallpaperBlurRange.addEventListener('input', () => {
+                const { appState, applyWallpaperToDOM } = window.__SumedhaCore;
+                appState.settings.wallpaperBlur = String(wallpaperBlurRange.value);
+                applyWallpaperToDOM();
+                syncWallpaperModalUI();
+            });
+
+            function compressWallpaperFile(file) {
+                return new Promise((resolve, reject) => {
+                    const reader = new FileReader();
+                    reader.onload = (ev) => {
+                        const img = new Image();
+                        img.onload = () => {
+                            const maxDim = 1600;
+                            let w = img.width;
+                            let h = img.height;
+                            if (w > maxDim || h > maxDim) {
+                                if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+                                else { w = Math.round((w * maxDim) / h); h = maxDim; }
+                            }
+                            const canvas = document.createElement('canvas');
+                            canvas.width = w;
+                            canvas.height = h;
+                            canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+                            let out = canvas.toDataURL('image/jpeg', 0.78);
+                            if (out.length > 820000) out = canvas.toDataURL('image/jpeg', 0.56);
+                            resolve(out);
+                        };
+                        img.onerror = reject;
+                        img.src = ev.target.result;
+                    };
+                    reader.onerror = reject;
+                    reader.readAsDataURL(file);
+                });
+            }
+
+            wallpaperFileInput.addEventListener('change', async (e) => {
+                const file = e.target.files?.[0];
+                if (!file) return;
+                const { appState, persistState, applyWallpaperToDOM, showDynamicIslandToast } = window.__SumedhaCore;
+                try {
+                    const dataUrl = await compressWallpaperFile(file);
+                    appState.customImages.wallpaperBg = dataUrl;
+                    appState.settings.wallpaperPreset = 'custom';
+                    persistState();
+                    applyWallpaperToDOM();
+                    syncWallpaperModalUI();
+                    updateDashboardOverview();
+                    if (typeof window.__SumedhaCloudAdmin?.saveImage === 'function') {
+                        await window.__SumedhaCloudAdmin.saveImage('wallpaperBg', dataUrl);
+                    }
+                    syncConfigNow();
+                    showDynamicIslandToast('Custom wallpaper photo applied & synced live!', 'Wallpaper Updated');
+                } catch (err) {
+                    showDynamicIslandToast('Unable to process wallpaper photo. Try another image.', 'Wallpaper Error');
+                }
+                e.target.value = '';
+            });
+
+            document.getElementById('wallpaper-url-apply').addEventListener('click', async () => {
+                const url = wallpaperUrlInput.value.trim();
+                if (!url) return;
+                const { appState, persistState, applyWallpaperToDOM, showDynamicIslandToast } = window.__SumedhaCore;
+                appState.customImages.wallpaperBg = url;
+                appState.settings.wallpaperPreset = 'custom';
+                persistState();
+                applyWallpaperToDOM();
+                syncWallpaperModalUI();
+                updateDashboardOverview();
+                if (typeof window.__SumedhaCloudAdmin?.saveImage === 'function') {
+                    await window.__SumedhaCloudAdmin.saveImage('wallpaperBg', url).catch(() => {});
+                }
+                syncConfigNow();
+                showDynamicIslandToast('Wallpaper image URL synced live!', 'Wallpaper Updated');
+            });
+
+            document.getElementById('wallpaper-reset-btn').addEventListener('click', async () => {
+                const { appState, persistState, applyWallpaperToDOM, showDynamicIslandToast } = window.__SumedhaCore;
+                appState.settings.wallpaperPreset = 'default';
+                appState.settings.wallpaperOpacity = '92';
+                appState.settings.wallpaperBlur = '0';
+                delete appState.customImages.wallpaperBg;
+                persistState();
+                applyWallpaperToDOM();
+                syncWallpaperModalUI();
+                updateDashboardOverview();
+                if (typeof window.__SumedhaCloudAdmin?.deleteImage === 'function') {
+                    await window.__SumedhaCloudAdmin.deleteImage('wallpaperBg').catch(() => {});
+                }
+                syncConfigNow();
+                showDynamicIslandToast('Restored default Liquid Glass backdrop.', 'Wallpaper Reset');
+            });
+
+            document.getElementById('wallpaper-save-btn').addEventListener('click', () => {
+                const { persistState, applyWallpaperToDOM, showDynamicIslandToast } = window.__SumedhaCore;
+                persistState();
+                applyWallpaperToDOM();
+                updateDashboardOverview();
+                syncConfigNow();
+                wallpaperModal.classList.add('hidden');
+                showDynamicIslandToast('Wallpaper saved & synced live to public site!', 'Wallpaper Saved');
+            });
         })();
     </script>
 
@@ -3463,7 +3922,10 @@
                 address: String(appState.settings.address || DEFAULT_SETTINGS.address),
                 heroTitle: String(appState.settings.heroTitle || DEFAULT_SETTINGS.heroTitle),
                 heroSubtitle: String(appState.settings.heroSubtitle || DEFAULT_SETTINGS.heroSubtitle),
-                theme: String(appState.settings.theme || DEFAULT_SETTINGS.theme)
+                theme: String(appState.settings.theme || DEFAULT_SETTINGS.theme),
+                wallpaperPreset: String(appState.settings.wallpaperPreset || DEFAULT_SETTINGS.wallpaperPreset),
+                wallpaperOpacity: String(appState.settings.wallpaperOpacity ?? DEFAULT_SETTINGS.wallpaperOpacity),
+                wallpaperBlur: String(appState.settings.wallpaperBlur ?? DEFAULT_SETTINGS.wallpaperBlur)
             };
             return {
                 settings: cleanSettings,
